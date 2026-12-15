@@ -1,0 +1,13 @@
+pm4py>=2.7
+pandas>=2.1
+pyarrow>=14
+pyyaml>=6
+anthropic>=0.70
+pydantic>=2.6
+langgraph>=0.2
+streamlit>=1.38
+plotly>=5.22
+requests>=2.31
+python-dotenv>=1.0
+graphviz>=0.20
+jupyter>=1.0

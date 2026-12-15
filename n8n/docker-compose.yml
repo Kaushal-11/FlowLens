@@ -1,0 +1,20 @@
+# Self-hosted n8n for the FlowLens MVP.
+#   docker compose -f n8n/docker-compose.yml up -d
+# UI: http://localhost:5679   Webhook: http://localhost:5679/webhook/approval-router
+services:
+  flowlens-n8n:
+    image: docker.n8n.io/n8nio/n8n:3.5.8
+    container_name: flowlens-n8n
+    ports:
+      - "127.0.0.1:5679:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_SECURE_COOKIE=false
+      # The Claude check reads the key via $env; n8n blocks env access unless this is off.
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./data:/home/node/.n8n
+      - ./:/workflows:ro
+    restart: unless-stopped

@@ -1,0 +1,666 @@
+{
+  "dataset": "BPI Challenge 2019 (purchase-to-pay, coatings multinational)",
+  "load": {
+    "raw_events": 1595923,
+    "raw_cases": 251734,
+    "dropped_cases_bad_timestamp": 271,
+    "events": 1587802,
+    "cases": 251463,
+    "activities": 42,
+    "resources": 627,
+    "start": "2018-01-01 02:42:00+00:00",
+    "end": "2019-01-18 13:34:00+00:00"
+  },
+  "throughput_days": {
+    "count": 251463.0,
+    "mean": 69.5,
+    "std": 47.47,
+    "min": 0.0,
+    "50%": 64.04,
+    "90%": 126.08,
+    "max": 379.95
+  },
+  "throughput_by_item_category": [
+    {
+      "item_category": "2-way match",
+      "count": 1027,
+      "median": 23.69,
+      "mean": 54.42
+    },
+    {
+      "item_category": "3-way match, invoice after GR",
+      "count": 15129,
+      "median": 63.23,
+      "mean": 69.52
+    },
+    {
+      "item_category": "3-way match, invoice before GR",
+      "count": 220810,
+      "median": 66.35,
+      "mean": 72.55
+    },
+    {
+      "item_category": "Consignment",
+      "count": 14497,
+      "median": 19.93,
+      "mean": 24.1
+    }
+  ],
+  "activities": [
+    {
+      "concept:name": "Record Goods Receipt",
+      "events": 312312,
+      "cases": 234227,
+      "case_share": 0.9315
+    },
+    {
+      "concept:name": "Create Purchase Order Item",
+      "events": 251463,
+      "cases": 251463,
+      "case_share": 1.0
+    },
+    {
+      "concept:name": "Record Invoice Receipt",
+      "events": 226943,
+      "cases": 211113,
+      "case_share": 0.8395
+    },
+    {
+      "concept:name": "Vendor creates invoice",
+      "events": 218760,
+      "cases": 209681,
+      "case_share": 0.8338
+    },
+    {
+      "concept:name": "Clear Invoice",
+      "events": 193597,
+      "cases": 183416,
+      "case_share": 0.7294
+    },
+    {
+      "concept:name": "Record Service Entry Sheet",
+      "events": 163427,
+      "cases": 5566,
+      "case_share": 0.0221
+    },
+    {
+      "concept:name": "Remove Payment Block",
+      "events": 57070,
+      "cases": 55809,
+      "case_share": 0.2219
+    },
+    {
+      "concept:name": "Create Purchase Requisition Item",
+      "events": 46582,
+      "cases": 46582,
+      "case_share": 0.1852
+    },
+    {
+      "concept:name": "Receive Order Confirmation",
+      "events": 32058,
+      "cases": 32054,
+      "case_share": 0.1275
+    },
+    {
+      "concept:name": "Change Quantity",
+      "events": 21438,
+      "cases": 17579,
+      "case_share": 0.0699
+    },
+    {
+      "concept:name": "Change Price",
+      "events": 12367,
+      "cases": 11189,
+      "case_share": 0.0445
+    },
+    {
+      "concept:name": "Delete Purchase Order Item",
+      "events": 8874,
+      "cases": 8838,
+      "case_share": 0.0351
+    },
+    {
+      "concept:name": "Change Approval for Purchase Order",
+      "events": 7474,
+      "cases": 4360,
+      "case_share": 0.0173
+    },
+    {
+      "concept:name": "Cancel Invoice Receipt",
+      "events": 6936,
+      "cases": 6424,
+      "case_share": 0.0255
+    },
+    {
+      "concept:name": "Vendor creates debit memo",
+      "events": 6133,
+      "cases": 5940,
+      "case_share": 0.0236
+    },
+    {
+      "concept:name": "Change Delivery Indicator",
+      "events": 3287,
+      "cases": 2973,
+      "case_share": 0.0118
+    },
+    {
+      "concept:name": "Cancel Goods Receipt",
+      "events": 3046,
+      "cases": 2454,
+      "case_share": 0.0098
+    },
+    {
+      "concept:name": "SRM: In Transfer to Execution Syst.",
+      "events": 1734,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "Release Purchase Order",
+      "events": 1610,
+      "cases": 961,
+      "case_share": 0.0038
+    },
+    {
+      "concept:name": "SRM: Complete",
+      "events": 1602,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "SRM: Ordered",
+      "events": 1602,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "SRM: Document Completed",
+      "events": 1602,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "SRM: Created",
+      "events": 1602,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "SRM: Awaiting Approval",
+      "events": 1602,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "SRM: Change was Transmitted",
+      "events": 1425,
+      "cases": 1425,
+      "case_share": 0.0057
+    },
+    {
+      "concept:name": "Reactivate Purchase Order Item",
+      "events": 543,
+      "cases": 529,
+      "case_share": 0.0021
+    },
+    {
+      "concept:name": "Block Purchase Order Item",
+      "events": 514,
+      "cases": 499,
+      "case_share": 0.002
+    },
+    {
+      "concept:name": "Cancel Subsequent Invoice",
+      "events": 490,
+      "cases": 475,
+      "case_share": 0.0019
+    },
+    {
+      "concept:name": "Release Purchase Requisition",
+      "events": 467,
+      "cases": 467,
+      "case_share": 0.0019
+    },
+    {
+      "concept:name": "Change Storage Location",
+      "events": 415,
+      "cases": 364,
+      "case_share": 0.0014
+    },
+    {
+      "concept:name": "Update Order Confirmation",
+      "events": 244,
+      "cases": 227,
+      "case_share": 0.0009
+    },
+    {
+      "concept:name": "SRM: Deleted",
+      "events": 177,
+      "cases": 136,
+      "case_share": 0.0005
+    },
+    {
+      "concept:name": "Record Subsequent Invoice",
+      "events": 166,
+      "cases": 158,
+      "case_share": 0.0006
+    },
+    {
+      "concept:name": "Set Payment Block",
+      "events": 123,
+      "cases": 121,
+      "case_share": 0.0005
+    },
+    {
+      "concept:name": "SRM: Transfer Failed (E.Sys.)",
+      "events": 42,
+      "cases": 42,
+      "case_share": 0.0002
+    },
+    {
+      "concept:name": "Change Currency",
+      "events": 35,
+      "cases": 35,
+      "case_share": 0.0001
+    },
+    {
+      "concept:name": "Change Final Invoice Indicator",
+      "events": 11,
+      "cases": 11,
+      "case_share": 0.0
+    },
+    {
+      "concept:name": "SRM: Transaction Completed",
+      "events": 8,
+      "cases": 8,
+      "case_share": 0.0
+    },
+    {
+      "concept:name": "Change payment term",
+      "events": 7,
+      "cases": 7,
+      "case_share": 0.0
+    },
+    {
+      "concept:name": "SRM: Held",
+      "events": 6,
+      "cases": 6,
+      "case_share": 0.0
+    },
+    {
+      "concept:name": "SRM: Incomplete",
+      "events": 6,
+      "cases": 6,
+      "case_share": 0.0
+    },
+    {
+      "concept:name": "Change Rejection Indicator",
+      "events": 2,
+      "cases": 1,
+      "case_share": 0.0
+    }
+  ],
+  "variants": 11909,
+  "bottlenecks_top15": [
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Clear Invoice",
+      "count": 134492,
+      "median_wait_h": 866.333,
+      "mean_wait_h": 1052.093,
+      "p90_wait_h": 2184.033,
+      "total_wait_days": 5895751.395,
+      "human_handover_share": 0.914,
+      "share_of_total_wait": 0.337
+    },
+    {
+      "from": "Record Goods Receipt",
+      "to": "Record Invoice Receipt",
+      "count": 111961,
+      "median_wait_h": 307.683,
+      "mean_wait_h": 519.532,
+      "p90_wait_h": 1154.467,
+      "total_wait_days": 2423636.956,
+      "human_handover_share": 0.811,
+      "share_of_total_wait": 0.139
+    },
+    {
+      "from": "Remove Payment Block",
+      "to": "Clear Invoice",
+      "count": 49398,
+      "median_wait_h": 612.067,
+      "mean_wait_h": 872.308,
+      "p90_wait_h": 2214.9,
+      "total_wait_days": 1795427.914,
+      "human_handover_share": 0.698,
+      "share_of_total_wait": 0.103
+    },
+    {
+      "from": "Create Purchase Order Item",
+      "to": "Vendor creates invoice",
+      "count": 103126,
+      "median_wait_h": 155.7,
+      "mean_wait_h": 286.706,
+      "p90_wait_h": 679.5,
+      "total_wait_days": 1231950.347,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.07
+    },
+    {
+      "from": "Vendor creates invoice",
+      "to": "Record Invoice Receipt",
+      "count": 95054,
+      "median_wait_h": 112.117,
+      "mean_wait_h": 301.876,
+      "p90_wait_h": 852.317,
+      "total_wait_days": 1195606.667,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.068
+    },
+    {
+      "from": "Create Purchase Order Item",
+      "to": "Record Goods Receipt",
+      "count": 77026,
+      "median_wait_h": 307.358,
+      "mean_wait_h": 369.864,
+      "p90_wait_h": 773.967,
+      "total_wait_days": 1187048.192,
+      "human_handover_share": 0.761,
+      "share_of_total_wait": 0.068
+    },
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Remove Payment Block",
+      "count": 37587,
+      "median_wait_h": 193.05,
+      "mean_wait_h": 512.766,
+      "p90_wait_h": 1470.85,
+      "total_wait_days": 803055.635,
+      "human_handover_share": 0.822,
+      "share_of_total_wait": 0.046
+    },
+    {
+      "from": "Vendor creates invoice",
+      "to": "Record Goods Receipt",
+      "count": 109983,
+      "median_wait_h": 34.333,
+      "mean_wait_h": 58.893,
+      "p90_wait_h": 127.933,
+      "total_wait_days": 269882.303,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.015
+    },
+    {
+      "from": "Record Goods Receipt",
+      "to": "Vendor creates invoice",
+      "count": 80602,
+      "median_wait_h": 14.817,
+      "mean_wait_h": 79.134,
+      "p90_wait_h": 207.317,
+      "total_wait_days": 265765.056,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.015
+    },
+    {
+      "from": "Create Purchase Order Item",
+      "to": "Change Quantity",
+      "count": 11751,
+      "median_wait_h": 152.333,
+      "mean_wait_h": 384.939,
+      "p90_wait_h": 1145.9,
+      "total_wait_days": 188475.847,
+      "human_handover_share": 0.19,
+      "share_of_total_wait": 0.011
+    },
+    {
+      "from": "Clear Invoice",
+      "to": "Cancel Invoice Receipt",
+      "count": 2050,
+      "median_wait_h": 2108.583,
+      "mean_wait_h": 2063.028,
+      "p90_wait_h": 4042.175,
+      "total_wait_days": 176216.977,
+      "human_handover_share": 0.684,
+      "share_of_total_wait": 0.01
+    },
+    {
+      "from": "Receive Order Confirmation",
+      "to": "Record Goods Receipt",
+      "count": 20393,
+      "median_wait_h": 121.717,
+      "mean_wait_h": 191.009,
+      "p90_wait_h": 450.247,
+      "total_wait_days": 162301.953,
+      "human_handover_share": 0.781,
+      "share_of_total_wait": 0.009
+    },
+    {
+      "from": "Clear Invoice",
+      "to": "Record Invoice Receipt",
+      "count": 3865,
+      "median_wait_h": 92.133,
+      "mean_wait_h": 764.759,
+      "p90_wait_h": 3192.867,
+      "total_wait_days": 123158.143,
+      "human_handover_share": 0.516,
+      "share_of_total_wait": 0.007
+    },
+    {
+      "from": "Receive Order Confirmation",
+      "to": "Vendor creates invoice",
+      "count": 9190,
+      "median_wait_h": 155.717,
+      "mean_wait_h": 212.472,
+      "p90_wait_h": 445.893,
+      "total_wait_days": 81358.919,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.005
+    },
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Cancel Invoice Receipt",
+      "count": 2657,
+      "median_wait_h": 265.0,
+      "mean_wait_h": 722.335,
+      "p90_wait_h": 2197.767,
+      "total_wait_days": 79968.478,
+      "human_handover_share": 0.706,
+      "share_of_total_wait": 0.005
+    }
+  ],
+  "slowest_frequent_transitions": [
+    {
+      "from": "Clear Invoice",
+      "to": "Cancel Invoice Receipt",
+      "count": 2050,
+      "median_wait_h": 2108.583,
+      "mean_wait_h": 2063.028,
+      "p90_wait_h": 4042.175,
+      "total_wait_days": 176216.977,
+      "human_handover_share": 0.684,
+      "share_of_total_wait": 0.01
+    },
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Clear Invoice",
+      "count": 134492,
+      "median_wait_h": 866.333,
+      "mean_wait_h": 1052.093,
+      "p90_wait_h": 2184.033,
+      "total_wait_days": 5895751.395,
+      "human_handover_share": 0.914,
+      "share_of_total_wait": 0.337
+    },
+    {
+      "from": "Remove Payment Block",
+      "to": "Clear Invoice",
+      "count": 49398,
+      "median_wait_h": 612.067,
+      "mean_wait_h": 872.308,
+      "p90_wait_h": 2214.9,
+      "total_wait_days": 1795427.914,
+      "human_handover_share": 0.698,
+      "share_of_total_wait": 0.103
+    },
+    {
+      "from": "Record Goods Receipt",
+      "to": "Record Invoice Receipt",
+      "count": 111961,
+      "median_wait_h": 307.683,
+      "mean_wait_h": 519.532,
+      "p90_wait_h": 1154.467,
+      "total_wait_days": 2423636.956,
+      "human_handover_share": 0.811,
+      "share_of_total_wait": 0.139
+    },
+    {
+      "from": "Create Purchase Order Item",
+      "to": "Record Goods Receipt",
+      "count": 77026,
+      "median_wait_h": 307.358,
+      "mean_wait_h": 369.864,
+      "p90_wait_h": 773.967,
+      "total_wait_days": 1187048.192,
+      "human_handover_share": 0.761,
+      "share_of_total_wait": 0.068
+    },
+    {
+      "from": "Vendor creates invoice",
+      "to": "Clear Invoice",
+      "count": 1366,
+      "median_wait_h": 278.183,
+      "mean_wait_h": 750.759,
+      "p90_wait_h": 2417.25,
+      "total_wait_days": 42730.676,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.002
+    },
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Cancel Invoice Receipt",
+      "count": 2657,
+      "median_wait_h": 265.0,
+      "mean_wait_h": 722.335,
+      "p90_wait_h": 2197.767,
+      "total_wait_days": 79968.478,
+      "human_handover_share": 0.706,
+      "share_of_total_wait": 0.005
+    },
+    {
+      "from": "Vendor creates invoice",
+      "to": "Create Purchase Order Item",
+      "count": 3097,
+      "median_wait_h": 256.967,
+      "mean_wait_h": 482.118,
+      "p90_wait_h": 969.1,
+      "total_wait_days": 62213.374,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.004
+    },
+    {
+      "from": "Vendor creates debit memo",
+      "to": "Record Invoice Receipt",
+      "count": 1295,
+      "median_wait_h": 229.217,
+      "mean_wait_h": 436.686,
+      "p90_wait_h": 1163.533,
+      "total_wait_days": 23562.824,
+      "human_handover_share": 0.0,
+      "share_of_total_wait": 0.001
+    },
+    {
+      "from": "Record Invoice Receipt",
+      "to": "Remove Payment Block",
+      "count": 37587,
+      "median_wait_h": 193.05,
+      "mean_wait_h": 512.766,
+      "p90_wait_h": 1470.85,
+      "total_wait_days": 803055.635,
+      "human_handover_share": 0.822,
+      "share_of_total_wait": 0.046
+    }
+  ],
+  "rework_summary": {
+    "loops_reported": 6,
+    "cases_with_any_rework": 45810,
+    "rework_case_share": 0.18217391823051501,
+    "rework_cases_share_of_throughput": 0.20823390132720984,
+    "rework_excess_delay_share": 0.030749618734390763,
+    "note": "Per-loop excess overlaps (a case can have several loops), so it does not sum to the total."
+  },
+  "rework_loops": [
+    {
+      "loop": "Cancel Invoice Receipt",
+      "rework_events": 6936,
+      "cases": 6424,
+      "case_share": 0.0255,
+      "median_days_with": 131.8726,
+      "median_days_without": 63.2076,
+      "excess_days": 454386.4458,
+      "excess_share_of_throughput": 0.026
+    },
+    {
+      "loop": "Change Quantity",
+      "rework_events": 21438,
+      "cases": 17579,
+      "case_share": 0.0699,
+      "median_days_with": 90.2632,
+      "median_days_without": 62.9104,
+      "excess_days": 440875.1156,
+      "excess_share_of_throughput": 0.0252
+    },
+    {
+      "loop": "Change Price",
+      "rework_events": 12367,
+      "cases": 11189,
+      "case_share": 0.0445,
+      "median_days_with": 85.0667,
+      "median_days_without": 63.216,
+      "excess_days": 266625.3962,
+      "excess_share_of_throughput": 0.0153
+    },
+    {
+      "loop": "Change Delivery Indicator",
+      "rework_events": 3287,
+      "cases": 2973,
+      "case_share": 0.0118,
+      "median_days_with": 79.3806,
+      "median_days_without": 63.9705,
+      "excess_days": 67490.4138,
+      "excess_share_of_throughput": 0.0039
+    },
+    {
+      "loop": "Change Approval for Purchase Order",
+      "rework_events": 7474,
+      "cases": 4360,
+      "case_share": 0.0173,
+      "median_days_with": 56.4049,
+      "median_days_without": 64.05,
+      "excess_days": 41311.5898,
+      "excess_share_of_throughput": 0.0024
+    },
+    {
+      "loop": "Delete Purchase Order Item",
+      "rework_events": 8874,
+      "cases": 8838,
+      "case_share": 0.0351,
+      "median_days_with": 3.1358,
+      "median_days_without": 65.1785,
+      "excess_days": 0.0,
+      "excess_share_of_throughput": 0.0
+    }
+  ],
+  "model": {
+    "sample_cases": 20000,
+    "noise_threshold": 0.2,
+    "process_tree": "->( X( *( 'Record Service Entry Sheet', tau ), +( 'Create Purchase Order Item', X( tau, *( 'Change Price', tau ) ), ->( X( tau, 'Change Currency', 'Change payment term' ), +( X( tau, *( 'Clear Invoice', tau ) ), ->( +( X( tau, 'Create Purchase Requisition Item' ), ->( X( tau, 'Release Purchase Requisition' ), +( X( tau, 'Delete Purchase Order Item' ), ->( X( tau, *( 'Change Rejection Indicator', tau ) ), X( tau, ->( *( X( tau, 'Change Storage Location', 'Block Purchase Order Item', 'Record Goods Receipt', 'Reactivate Purchase Order Item', 'Cancel Goods Receipt', 'Vendor creates invoice', 'Receive Order Confirmation', 'Change Quantity', 'Change Delivery Indicator', *( 'Update Order Confirmation', tau ), ->( X( tau, 'Release Purchase Order' ), 'Change Approval for Purchase Order' ), ->( 'Vendor creates debit memo', X( tau, 'Record Subsequent Invoice' ), X( tau, *( 'Cancel Invoice Receipt', tau ) ) ), ->( 'SRM: Created', 'SRM: Complete', 'SRM: Awaiting Approval', 'SRM: Document Completed', +( 'SRM: Ordered', 'SRM: Change was Transmitted', *( 'SRM: In Transfer to Execution Syst.', tau ) ) ) ), tau ), *( 'Record Invoice Receipt', tau ) ) ), X( tau, *( 'Remove Payment Block', tau ) ) ) ) ) ), X( tau, 'Set Payment Block', 'Change Final Invoice Indicator' ) ) ) ) ) ), X( tau, 'SRM: Transfer Failed (E.Sys.)', 'SRM: Transaction Completed' ) )",
+    "transitions": 87,
+    "places": 54,
+    "fitness_token_replay": {
+      "perc_fit_traces": 77.335,
+      "average_trace_fitness": 0.9762837499204369,
+      "log_fitness": 0.9827531609705227,
+      "percentage_of_fitting_traces": 77.335
+    }
+  }
+}

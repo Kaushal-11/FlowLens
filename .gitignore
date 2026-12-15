@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Event log: download with data/download.py, never commit
+data/*.xes
+data/*.part
+data/*.parquet
+
+# Large intermediate outputs (small JSON/CSV summaries are committed)
+outputs/*.parquet
+n8n/data/

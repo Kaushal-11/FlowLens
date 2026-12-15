@@ -1,0 +1,263 @@
+{
+  "id": "FlowLensRouter01",
+  "name": "FlowLens - Approval Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "approval-router",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Approval request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "id": "webhook",
+      "webhookId": "flowlens-approval-router"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Payment-block release router. Mirrors src/mvp/router.py exactly.\n// build_workflow.py injects THRESHOLDS from config.yaml and embeds this file\n// in the n8n Code node; tests/test_router_parity.py runs it under node.\nconst THRESHOLDS = {\"low_risk_max_eur\": 1000, \"high_risk_min_eur\": 25000, \"vendor_rework_rate_high\": 0.3};\nconst SCOPE_ACTIVITY = 'Remove Payment Block';\n\nfunction num(x, dflt) {\n  const v = Number(x);\n  return x === null || x === undefined || x === '' || Number.isNaN(v) ? dflt : v;\n}\n\nfunction route(r, t = THRESHOLDS) {\n  if (r.activity !== SCOPE_ACTIVITY) return { route: 'HUMAN_REVIEW', reason: 'out of MVP scope' };\n\n  const amount = num(r.amount_eur, Infinity);\n  const vrate = num(r.vendor_rework_rate, null);\n  const threeWay = String(r.item_category || '').startsWith('3-way');\n\n  if (amount >= t.high_risk_min_eur) return { route: 'HUMAN_REVIEW', reason: 'amount above high-risk threshold' };\n  if (num(r.invoice_cancellations_before, 0) > 0) return { route: 'HUMAN_REVIEW', reason: 'invoice was cancelled before' };\n  if (threeWay && !r.has_goods_receipt) return { route: 'HUMAN_REVIEW', reason: '3-way match without goods receipt' };\n  if (vrate !== null && vrate >= t.vendor_rework_rate_high) return { route: 'HUMAN_REVIEW', reason: 'high-rework vendor' };\n\n  const clean = num(r.price_changes_before, 0) === 0 && num(r.quantity_changes_before, 0) === 0;\n  if (amount <= t.low_risk_max_eur && clean && vrate !== null) {\n    return { route: 'AUTO_APPROVE', reason: 'low amount, clean history, known vendor' };\n  }\n  return { route: 'LLM_REVIEW', reason: 'middle band' };\n}\n\n\n\n// ---- n8n entry point (runs once per item)\nconst r = $json.body ?? $json;\nconst d = route(r);\nconst ROUTE_INDEX = { AUTO_APPROVE: 0, LLM_REVIEW: 1, HUMAN_REVIEW: 2 };\nconst llmBody = {\n  model: \"claude-opus-5-5\",\n  max_tokens: 2048,\n  fallbacks: 'default',\n  output_config: { effort: 'low', format: { type: 'json_schema', schema: {\"type\": \"object\", \"properties\": {\"decision\": {\"type\": \"string\", \"enum\": [\"APPROVE\", \"ESCALATE\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"decision\", \"reason\"], \"additionalProperties\": false} } },\n  messages: [{ role: 'user', content: \"You review a blocked supplier invoice in a purchase-to-pay process and decide whether the payment block can be released without a human, or must go to an accounts-payable clerk.\\n\\nRelease only if nothing in the data suggests a price, quantity or receipt problem. Escalate when in doubt: a wrong release costs more than a clerk's minute.\\n\\n<invoice>\\n\" + JSON.stringify(r) + \"\\n</invoice>\" }],\n};\nreturn { json: { ...r, ...d, route_index: ROUTE_INDEX[d.route], llm_request_body: JSON.stringify(llmBody) } };\n"
+      },
+      "name": "Risk rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "id": "risk-rules"
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ $json.route_index }}"
+      },
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        480,
+        300
+      ],
+      "id": "route"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return { json: { case_id: $json.case_id, route: $json.route, reason: $json.reason, final: 'AUTO_APPROVE' } };"
+      },
+      "name": "Auto approve",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        100
+      ],
+      "id": "auto-approve"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.ANTHROPIC_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.llm_request_body }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "name": "Claude check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        300
+      ],
+      "id": "claude",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Fail closed: anything but a clean APPROVE goes to a human.\nconst orig = $('Risk rules').item.json;\nlet final = 'HUMAN_REVIEW', llm_reason = 'LLM unavailable';\ntry {\n  if ($json.stop_reason === 'end_turn') {\n    const t = ($json.content || []).find(b => b.type === 'text');\n    const o = JSON.parse(t.text);\n    final = o.decision === 'APPROVE' ? 'AUTO_APPROVE' : 'HUMAN_REVIEW';\n    llm_reason = o.reason;\n  } else if ($json.stop_reason) {\n    llm_reason = 'stop_reason=' + $json.stop_reason;\n  } else if ($json.error) {\n    llm_reason = ('LLM error: ' + JSON.stringify($json.error)).slice(0, 200);\n  }\n} catch (e) { llm_reason = 'parse error'; }\nreturn { json: { case_id: orig.case_id, route: orig.route, reason: orig.reason, final, llm_reason } };\n"
+      },
+      "name": "Parse Claude",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ],
+      "id": "parse-claude"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return { json: { case_id: $json.case_id, route: $json.route, reason: $json.reason, final: 'HUMAN_REVIEW' } };"
+      },
+      "name": "Human review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        500
+      ],
+      "id": "human-review"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1240,
+        300
+      ],
+      "id": "respond"
+    },
+    {
+      "parameters": {
+        "content": "## FlowLens MVP: payment-block release router\nLow-risk blocks are released automatically, the middle band gets a Claude check, high-risk blocks and other approval types go to an AP clerk.\n\nFails closed: any LLM error or unclear answer routes to a human.\n\nIn production, *Human review* would create a task in the AP work queue.",
+        "height": 220,
+        "width": 420
+      },
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "about"
+    }
+  ],
+  "connections": {
+    "Approval request": {
+      "main": [
+        [
+          {
+            "node": "Risk rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Risk rules": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Auto approve",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Claude check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Human review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude check": {
+      "main": [
+        [
+          {
+            "node": "Parse Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto approve": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Claude": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human review": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

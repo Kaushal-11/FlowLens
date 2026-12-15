@@ -1,0 +1,54 @@
+{
+  "mode": "n8n",
+  "sample_cases": 1000,
+  "baseline_manual_approval_touchpoints": 1132,
+  "payment_block_touchpoints": 805,
+  "routes": {
+    "HUMAN_REVIEW": 449,
+    "AUTO_APPROVE": 343,
+    "LLM_REVIEW": 340
+  },
+  "removed_touchpoints": 343,
+  "reduction_share": 0.303,
+  "reduction_share_rules_only": 0.303,
+  "llm_reviewed": 340,
+  "llm_approved": 0,
+  "risk_later_invoice_cancellation": {
+    "auto_released": 0.0175,
+    "routed_to_human_payment_blocks": 0.0108,
+    "all_payment_blocks_in_sample": 0.0137
+  },
+  "wait_before_release_h": {
+    "median_auto_released": 193.3,
+    "estimated_days_saved_if_instant": 6360.8
+  },
+  "kpis_before_after": {
+    "approval_touchpoints_per_case": [
+      1.132,
+      0.789
+    ],
+    "manual_touchpoints_per_case": [
+      5.09,
+      4.747
+    ]
+  },
+  "features_meta": {
+    "split_date": "2018-09-01",
+    "vendors_with_history": 1741,
+    "test_cases_with_approval": 11478,
+    "sample_cases": 1000,
+    "approval_requests": 1132,
+    "sample_manual_touchpoints": 5090,
+    "load": {
+      "raw_events": 1595923,
+      "raw_cases": 251734,
+      "dropped_cases_bad_timestamp": 271,
+      "events": 1587802,
+      "cases": 251463,
+      "activities": 42,
+      "resources": 627,
+      "start": "2018-01-01 02:42:00+00:00",
+      "end": "2019-01-18 13:34:00+00:00"
+    }
+  }
+}

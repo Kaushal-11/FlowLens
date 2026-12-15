@@ -1,0 +1,42 @@
+{
+  "cases": 251463,
+  "events": 1587802,
+  "throughput_days_median": 64.04,
+  "throughput_days_mean": 69.5,
+  "throughput_days_p90": 126.08,
+  "rework_rate_cases": 0.1822,
+  "manual_event_share": 0.6523,
+  "manual_touchpoints_total": 1035645,
+  "manual_touchpoints_per_case": 4.118,
+  "approval_touchpoints_total": 50988,
+  "approval_touchpoints_per_case": 0.2028,
+  "cases_with_approval_touchpoint": 44779,
+  "top_manual_activities": {
+    "Create Purchase Order Item": 232240,
+    "Record Goods Receipt": 227374,
+    "Record Invoice Receipt": 217515,
+    "Clear Invoice": 185663,
+    "Remove Payment Block": 41633,
+    "Create Purchase Requisition Item": 36345,
+    "Receive Order Confirmation": 27362,
+    "Change Quantity": 21436,
+    "Change Price": 12367,
+    "Delete Purchase Order Item": 8874,
+    "Change Approval for Purchase Order": 7474,
+    "Cancel Invoice Receipt": 6213,
+    "Change Delivery Indicator": 3287,
+    "Cancel Goods Receipt": 2555,
+    "Release Purchase Order": 1610
+  },
+  "load": {
+    "raw_events": 1595923,
+    "raw_cases": 251734,
+    "dropped_cases_bad_timestamp": 271,
+    "events": 1587802,
+    "cases": 251463,
+    "activities": 42,
+    "resources": 627,
+    "start": "2018-01-01 02:42:00+00:00",
+    "end": "2019-01-18 13:34:00+00:00"
+  }
+}
