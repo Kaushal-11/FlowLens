@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "phase": "judge",
+  "dry_run": false,
+  "steps": {
+    "judge": {
+      "ok": true,
+      "seconds": 731
+    }
+  },
+  "load_seconds": 104,
+  "gpu_gb_after_load": 9.93,
+  "seconds_total": 835,
+  "gpu_gb_peak": 27.86,
+  "llm_stats": {
+    "calls": 5,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 730.8,
+    "oom_splits": 1
+  }
+}

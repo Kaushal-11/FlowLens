@@ -70,7 +70,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--phase", choices=["main", "judge"], required=True)
+    ap.add_argument("--skip-agent", action="store_true", help="agent run already done")
     ap.add_argument("--skip-invoice", action="store_true")
+    ap.add_argument("--weights", help="pre-quantized 4-bit repo of the same model")
     ap.add_argument("--dry-run", action="store_true", help="mock model, no GPU, seconds")
     a = ap.parse_args()
 
@@ -82,7 +84,8 @@ def main() -> int:
     t0 = time.time()
 
     try:
-        llm = get_llm("mock" if a.dry_run else "hf_local", a.model)
+        llm = (get_llm("mock", a.model) if a.dry_run
+               else get_llm("hf_local", a.model, weights=a.weights))
         status["load_seconds"] = round(time.time() - t0)
         status["gpu_gb_after_load"] = gpu_gb()
         print(f"[{s}] loaded in {status['load_seconds']}s, GPU {status['gpu_gb_after_load']} GB",
@@ -94,7 +97,8 @@ def main() -> int:
         return 2
 
     if a.phase == "main":
-        steps = [("agent", step_agent)] + ([] if a.skip_invoice else [("invoice", step_invoice)])
+        steps = (([] if a.skip_agent else [("agent", step_agent)])
+                 + ([] if a.skip_invoice else [("invoice", step_invoice)]))
     else:
         steps = [("judge", step_judge)]
     for name, fn in steps:

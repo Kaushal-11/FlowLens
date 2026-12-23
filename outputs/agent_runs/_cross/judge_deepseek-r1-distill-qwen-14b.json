@@ -1,0 +1,245 @@
+{
+  "judge": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "chunk_size": 8,
+  "missing": [],
+  "scores": [
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC02",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 4
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC06",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC01",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 5
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC03",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 4
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC05",
+      "business_impact": 3,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 4
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-14b:UC04",
+      "business_impact": 2,
+      "feasibility": 3,
+      "scalability": 2,
+      "user_value": 4
+    },
+    {
+      "id": "gemma-3-12b-it:UC01",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 5
+    },
+    {
+      "id": "gemma-3-12b-it:UC03",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 3,
+      "user_value": 4
+    },
+    {
+      "id": "gemma-3-12b-it:UC02",
+      "business_impact": 4,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 3
+    },
+    {
+      "id": "gemma-3-12b-it:UC04",
+      "business_impact": 2,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "gemma-3-12b-it:UC06",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "gemma-3-12b-it:UC05",
+      "business_impact": 2,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "llama-3-1-8b-instruct:UC01",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "llama-3-1-8b-instruct:UC03",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "llama-3-1-8b-instruct:UC04",
+      "business_impact": 4,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "llama-3-1-8b-instruct:UC02",
+      "business_impact": 4,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4
+    },
+    {
+      "id": "llama-3-1-8b-instruct:UC05",
+      "business_impact": 5,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "mistral-nemo-instruct-2407:UC01",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "mistral-nemo-instruct-2407:UC03",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "mistral-nemo-instruct-2407:UC02",
+      "business_impact": 5,
+      "feasibility": 2,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "mistral-nemo-instruct-2407:UC04",
+      "business_impact": 5,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "mistral-nemo-instruct-2407:UC05",
+      "business_impact": 5,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC01",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC03",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC04",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC06",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 4,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC02",
+      "business_impact": 5,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "phi-4:UC05",
+      "business_impact": 3,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 4
+    },
+    {
+      "id": "qwen3-14b:UC01",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "qwen3-14b:UC03",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "qwen3-14b:UC04",
+      "business_impact": 3,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 4
+    },
+    {
+      "id": "qwen3-14b:UC06",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5
+    },
+    {
+      "id": "qwen3-14b:UC05",
+      "business_impact": 5,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 5
+    },
+    {
+      "id": "qwen3-14b:UC02",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 4
+    }
+  ]
+}

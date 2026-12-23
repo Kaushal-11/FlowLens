@@ -1,0 +1,221 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 6,
+  "ranked": [
+    {
+      "id": "UC02",
+      "rank": 1,
+      "title": "Automated Invoice Creation Post-Goods Receipt",
+      "problem": "Long waiting time between Record Goods Receipt and Record Invoice Receipt (median 307.683 hours)",
+      "evidence": "Median wait of 307.683 hours (13.9% of total wait) for transition from Record Goods Receipt to Record Invoice Receipt.",
+      "target_activities": [
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement automated rules to trigger invoice creation immediately after goods receipt, reducing manual delays.",
+      "kpi": "Reduction in median wait time for Record Invoice Receipt transition, expected to decrease by 30%",
+      "data_needed": "Goods receipt timestamps and associated invoice creation data.",
+      "risks": "Potential for increased errors if automated rules misinterpret data.",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Addresses 13.9% of total wait with 112k cases.",
+        "feasibility": "Triggers can be automated with existing data.",
+        "scalability": "Standardized across goods receipt processes.",
+        "user_value": "Eliminates manual delays post-Goods Receipt."
+      },
+      "weighted_score": 4.65,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC06",
+      "rank": 2,
+      "title": "Automated Purchase Order Item Creation",
+      "problem": "High manual effort in Create Purchase Order Item (232,240 events)",
+      "evidence": "232,240 events for Create Purchase Order Item, a manual activity with high case_share (1.0).",
+      "target_activities": [
+        "Create Purchase Order Item"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Automate the creation of purchase order items based on predefined rules and integration with external systems.",
+      "kpi": "Reduction in manual effort for Create Purchase Order Item, expected to decrease by 50%",
+      "data_needed": "Purchase order item creation data, associated with system integration capabilities.",
+      "risks": "Potential for increased complexity if rules are too complex or if integration fails.",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "High manual effort with 232k events.",
+        "feasibility": "Automation rules exist in the log.",
+        "scalability": "Standard process across purchase orders.",
+        "user_value": "Eliminates manual item creation effort."
+      },
+      "weighted_score": 4.65,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC01",
+      "rank": 3,
+      "title": "AI-Powered Invoice Clearance Prediction",
+      "problem": "Long waiting time between Record Invoice Receipt and Clear Invoice (median 866.333 hours)",
+      "evidence": "Median wait of 866.333 hours (33.7% of total wait) for transition from Record Invoice Receipt to Clear Invoice.",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Develop a machine learning model to predict invoice clearance times, enabling proactive resolution of bottlenecks.",
+      "kpi": "Reduction in median wait time for Clear Invoice transition, expected to decrease by 20%",
+      "data_needed": "Historical invoice data, clearance times, and associated metadata.",
+      "risks": "Data quality and model accuracy depend on comprehensive training data.",
+      "business_impact": 4,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Reduces 33.7% of total wait time with 134k cases.",
+        "feasibility": "Existing data supports model development.",
+        "scalability": "Applies broadly across invoice processes.",
+        "user_value": "Improves clearance efficiency for users."
+      },
+      "weighted_score": 4.0,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 4,
+      "title": "Payment Block Automation",
+      "problem": "Long waiting time between Remove Payment Block and Clear Invoice (median 612.067 hours)",
+      "evidence": "Median wait of 612.067 hours (10.3% of total wait) for transition from Remove Payment Block to Clear Invoice.",
+      "target_activities": [
+        "Remove Payment Block",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Automate the removal of payment blocks based on predefined criteria, reducing manual intervention delays.",
+      "kpi": "Reduction in median wait time for Clear Invoice transition post-payment block removal, expected to decrease by 25%",
+      "data_needed": "Payment block creation and removal timestamps, associated with invoice clearance times.",
+      "risks": "Risk of unintended block removal if criteria are misapplied.",
+      "business_impact": 3,
+      "feasibility": 5,
+      "scalability": 4,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Affects 10.3% of total wait with 49k cases.",
+        "feasibility": "Automation rules can be implemented with existing data.",
+        "scalability": "Common process across payment blocks.",
+        "user_value": "Reduces delays post-payment block removal."
+      },
+      "weighted_score": 3.95,
+      "quadrant": "Fill-in"
+    },
+    {
+      "id": "UC05",
+      "rank": 5,
+      "title": "Predictive Quantity and Price Adjustment",
+      "problem": "Rework loops due to Change Quantity and Change Price (17,579 and 11,189 cases)",
+      "evidence": "17,579 Change Quantity and 11,189 Change Price cases, contributing 2.52% and 1.53% excess delay respectively.",
+      "target_activities": [
+        "Change Quantity",
+        "Change Price"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Develop a predictive model to forecast quantity and price changes, enabling proactive adjustments.",
+      "kpi": "Reduction in rework cases due to quantity and price changes, expected to decrease by 20%",
+      "data_needed": "Historical quantity and price adjustment data, associated with case delays.",
+      "risks": "Data quality and model accuracy depend on comprehensive training data.",
+      "business_impact": 4,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Affects 2.52% delay with 17.5k cases.",
+        "feasibility": "Needs historical data for accurate predictions.",
+        "scalability": "Applies across quantity and price changes.",
+        "user_value": "Reduces manual adjustments for clerks."
+      },
+      "weighted_score": 3.65,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC04",
+      "rank": 6,
+      "title": "AI-Driven Purchase Order Approval",
+      "problem": "Rework loop due to Change Approval for Purchase Order (17,579 cases)",
+      "evidence": "4,360 cases with Change Approval for Purchase Order, contributing 0.24% excess delay.",
+      "target_activities": [
+        "Change Approval for Purchase Order"
+      ],
+      "solution_type": "LLM/document AI",
+      "solution": "Implement a language model to automate purchase order approvals by analyzing and approving documents automatically.",
+      "kpi": "Reduction in rework cases due to approval changes, expected to decrease by 15%",
+      "data_needed": "Historical purchase order approvals, approval criteria, and associated metadata.",
+      "risks": "Dependence on model accuracy and potential for errors in automated approvals.",
+      "business_impact": 3,
+      "feasibility": 3,
+      "scalability": 5,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Affects 0.24% delay with 4.3k cases.",
+        "feasibility": "Requires specific approval data for training.",
+        "scalability": "Can be applied across purchase orders.",
+        "user_value": "Reduces approval rework for buyers."
+      },
+      "weighted_score": 3.3,
+      "quadrant": "Deprioritise"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automated Invoice Creation Post-Goods Receipt"
+    }
+  ]
+}

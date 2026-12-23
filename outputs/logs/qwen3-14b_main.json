@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "phase": "main",
+  "dry_run": false,
+  "steps": {
+    "agent": {
+      "ok": true,
+      "seconds": 707
+    },
+    "invoice": {
+      "ok": true,
+      "seconds": 447
+    }
+  },
+  "load_seconds": 267,
+  "gpu_gb_after_load": 10.28,
+  "seconds_total": 1422,
+  "gpu_gb_peak": 22.97,
+  "llm_stats": {
+    "calls": 344,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 1154.4
+  }
+}

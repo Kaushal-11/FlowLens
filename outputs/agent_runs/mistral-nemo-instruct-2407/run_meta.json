@@ -1,0 +1,18 @@
+{
+  "model": "mistralai/Mistral-Nemo-Instruct-2407",
+  "provider": "hf_local",
+  "status": "ok",
+  "seconds_total": 385.4,
+  "seconds_by_node": {
+    "summarize": 100.6,
+    "propose": 159.3,
+    "score": 78.8,
+    "rank": 46.8
+  },
+  "llm_stats": {
+    "calls": 4,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 385.3
+  }
+}

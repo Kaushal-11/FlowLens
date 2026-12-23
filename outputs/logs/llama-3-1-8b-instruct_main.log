@@ -1,0 +1,7 @@
+[llama-3-1-8b-instruct] loaded in 134s, GPU 5.91 GB
+[agent:llama-3-1-8b-instruct] summarize done in 61.9s
+[agent:llama-3-1-8b-instruct] propose done in 116.1s
+[agent:llama-3-1-8b-instruct] score done in 76.3s
+[agent:llama-3-1-8b-instruct] rank done in 38.8s
+[agent:llama-3-1-8b-instruct] 5 use cases; top: Automate Invoice Receipt Processing (5.0) -> /kaggle/working/flowlens/outputs/agent_runs/llama-3-1-8b-instruct
+[llama-3-1-8b-instruct] invoice check: 100% valid, 91% approved

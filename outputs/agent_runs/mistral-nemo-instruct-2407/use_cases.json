@@ -1,0 +1,194 @@
+{
+  "model": "mistralai/Mistral-Nemo-Instruct-2407",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 5,
+  "ranked": [
+    {
+      "id": "UC01",
+      "rank": 1,
+      "title": "Automate Invoice Receipt and Clearance",
+      "problem": "High median wait time in 'Record Invoice Receipt \u2192 Clear Invoice' transition (866.33 hours)",
+      "evidence": "134,492 cases, 33.7% of total wait",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement automated invoice matching and clearance based on predefined rules.",
+      "kpi": "Reduce median wait time in 'Record Invoice Receipt \u2192 Clear Invoice' transition",
+      "data_needed": "Invoice data, purchase order data, goods receipt data",
+      "risks": "Potential false positives in automation, need for periodic review and tuning",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Touches 33.7% of total wait time (134,492 cases)",
+        "feasibility": "Most data is in the log, but may need integration with external systems",
+        "scalability": "Generic across item categories, but may need adaptation for specific spend areas",
+        "user_value": "Removes a frequent manual step outright"
+      },
+      "weighted_score": 4.55,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 2,
+      "title": "Automate Purchase Order Item Creation",
+      "problem": "High manual touchpoints in 'Create Purchase Order Item' activity (232,240)",
+      "evidence": "4.12 manual touchpoints per case",
+      "target_activities": [
+        "Create Purchase Order Item"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Automate purchase order item creation based on predefined rules or templates.",
+      "kpi": "Reduce manual touchpoints in 'Create Purchase Order Item' activity",
+      "data_needed": "Purchase order data, item catalog data",
+      "risks": "Potential automation of incorrect items, need for periodic review",
+      "business_impact": 3,
+      "feasibility": 5,
+      "scalability": 4,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Assumption, as no specific evidence provided",
+        "feasibility": "All data is in the log, with standard tools",
+        "scalability": "Generic across spend areas and item categories",
+        "user_value": "Removes a frequent manual step outright"
+      },
+      "weighted_score": 4.15,
+      "quadrant": "Fill-in"
+    },
+    {
+      "id": "UC02",
+      "rank": 3,
+      "title": "Predict Invoice Discrepancies",
+      "problem": "High rework case share (18.22%) due to rework loops",
+      "evidence": "6 reported rework loops affecting 45,810 cases",
+      "target_activities": [
+        "Record Goods Receipt",
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Train a machine learning model to predict invoice discrepancies before invoice receipt.",
+      "kpi": "Reduce rework case share and excess delay share due to rework",
+      "data_needed": "Historical invoice, purchase order, and goods receipt data",
+      "risks": "Model bias, need for continuous model retraining",
+      "business_impact": 4,
+      "feasibility": 3,
+      "scalability": 3,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Affects 18.22% of cases (45,810 cases)",
+        "feasibility": "Requires historical data and model training, but uses existing data fields",
+        "scalability": "May need adaptation for specific item categories",
+        "user_value": "Speeds up decisions without adding review burden"
+      },
+      "weighted_score": 3.55,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC04",
+      "rank": 4,
+      "title": "Redesign Purchase Order Approval Workflow",
+      "problem": "High median wait time in 'Remove Payment Block \u2192 Clear Invoice' transition (612.07 hours)",
+      "evidence": "49,398 cases, 10.3% of total wait",
+      "target_activities": [
+        "Remove Payment Block",
+        "Clear Invoice"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Streamline purchase order approval workflow to reduce wait times.",
+      "kpi": "Reduce median wait time in 'Remove Payment Block \u2192 Clear Invoice' transition",
+      "data_needed": "Purchase order approval workflow data",
+      "risks": "Resistance to change, need for thorough testing",
+      "business_impact": 4,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Touches 10.3% of total wait time (49,398 cases)",
+        "feasibility": "Requires process redesign and thorough testing",
+        "scalability": "May need adaptation for specific spend areas",
+        "user_value": "Reduces wait times, but may add review burden"
+      },
+      "weighted_score": 3.05,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC05",
+      "rank": 5,
+      "title": "Use LLM for Vendor Invoice Description Extraction",
+      "problem": "High manual touchpoints in 'Record Invoice Receipt' activity (217,515)",
+      "evidence": "4.12 manual touchpoints per case",
+      "target_activities": [
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "LLM/document AI",
+      "solution": "Use a large language model to extract relevant information from vendor invoice descriptions.",
+      "kpi": "Reduce manual touchpoints in 'Record Invoice Receipt' activity",
+      "data_needed": "Vendor invoice data",
+      "risks": "Model accuracy, need for periodic retraining",
+      "business_impact": 3,
+      "feasibility": 2,
+      "scalability": 2,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Assumption, as no specific evidence provided",
+        "feasibility": "Requires integration with external systems and model training",
+        "scalability": "May need adaptation for specific item categories",
+        "user_value": "Reduces manual touchpoints in 'Record Invoice Receipt'"
+      },
+      "weighted_score": 2.75,
+      "quadrant": "Deprioritise"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt and Clearance"
+    }
+  ]
+}

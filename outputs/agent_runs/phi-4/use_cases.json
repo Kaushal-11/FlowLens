@@ -1,0 +1,220 @@
+{
+  "model": "microsoft/phi-4",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 6,
+  "ranked": [
+    {
+      "id": "UC01",
+      "rank": 1,
+      "title": "Automate Invoice Clearance",
+      "problem": "High waiting time from 'Record Invoice Receipt' to 'Clear Invoice'",
+      "evidence": "Median wait of 866.33 hours, 134,492 cases affected, 33.7% of total wait time.",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a rules-based system to automatically clear invoices that meet predefined criteria, reducing manual intervention and wait times.",
+      "kpi": "Reduce median wait time from 866.33 hours, aiming for a 50% reduction.",
+      "data_needed": "Historical invoice data, criteria for automatic clearance.",
+      "risks": "Potential for incorrect invoice clearance if criteria are not well-defined.",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Touches 134,492 cases, accounting for 33.7% of total wait time.",
+        "feasibility": "Data exists, but criteria definition is needed.",
+        "scalability": "Generic across invoice clearance process.",
+        "user_value": "Removes manual intervention in invoice clearance."
+      },
+      "weighted_score": 4.7,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 2,
+      "title": "Automate Payment Block Removal",
+      "problem": "High waiting time from 'Remove Payment Block' to 'Clear Invoice'",
+      "evidence": "Median wait of 612.07 hours, 49,398 cases affected, 10.3% of total wait time.",
+      "target_activities": [
+        "Remove Payment Block",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Create a workflow automation that triggers payment block removal based on predefined conditions, reducing manual checks.",
+      "kpi": "Reduce median wait time from 612.07 hours by 40%.",
+      "data_needed": "Criteria for payment block removal, historical payment block data.",
+      "risks": "Risk of premature payment block removal if conditions are not accurately defined.",
+      "business_impact": 4,
+      "feasibility": 4,
+      "scalability": 5,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Affects 49,398 cases, 10.3% of total wait time.",
+        "feasibility": "Data exists, but criteria definition is needed.",
+        "scalability": "Generic across payment block removal process.",
+        "user_value": "Reduces manual checks in payment block removal."
+      },
+      "weighted_score": 4.15,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC04",
+      "rank": 3,
+      "title": "Optimize Purchase Order Creation",
+      "problem": "High manual effort in 'Create Purchase Order Item'",
+      "evidence": "232,240 manual touchpoints.",
+      "target_activities": [
+        "Create Purchase Order Item"
+      ],
+      "solution_type": "LLM/document AI",
+      "solution": "Implement document AI to auto-fill purchase order items using historical data and natural language processing.",
+      "kpi": "Reduce manual touchpoints by 30%.",
+      "data_needed": "Historical purchase order data, templates for purchase orders.",
+      "risks": "Potential inaccuracies in auto-filled data requiring manual verification.",
+      "business_impact": 4,
+      "feasibility": 3,
+      "scalability": 4,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Reduces 232,240 manual touchpoints.",
+        "feasibility": "Requires LLM/document AI implementation.",
+        "scalability": "Applicable across purchase order creation.",
+        "user_value": "Removes tedious manual entry for purchase orders."
+      },
+      "weighted_score": 3.9,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC06",
+      "rank": 4,
+      "title": "Automate Quantity Change Approvals",
+      "problem": "High manual effort in 'Change Quantity' rework loop",
+      "evidence": "Affects 17,579 cases, median delay increase of 27.35 days.",
+      "target_activities": [
+        "Change Quantity"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a workflow automation to approve quantity changes based on predefined rules, reducing manual intervention.",
+      "kpi": "Reduce median delay increase from 27.35 days by 40%.",
+      "data_needed": "Historical data on quantity changes, criteria for automatic approval.",
+      "risks": "Risk of incorrect approvals if rules are not comprehensive.",
+      "business_impact": 3,
+      "feasibility": 4,
+      "scalability": 5,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Affects 17,579 cases, median delay increase of 27.35 days.",
+        "feasibility": "Data exists, but rules definition is needed.",
+        "scalability": "Generic across quantity change approvals.",
+        "user_value": "Reduces manual intervention in quantity changes."
+      },
+      "weighted_score": 3.8,
+      "quadrant": "Fill-in"
+    },
+    {
+      "id": "UC02",
+      "rank": 5,
+      "title": "Predictive Goods Receipt Processing",
+      "problem": "Significant waiting time from 'Record Goods Receipt' to 'Record Invoice Receipt'",
+      "evidence": "Median wait of 307.68 hours, 111,961 cases affected, 13.9% of total wait time.",
+      "target_activities": [
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Develop a machine learning model to predict invoice receipt dates based on goods receipt data, enabling proactive processing.",
+      "kpi": "Decrease median wait time from 307.68 hours by 30%.",
+      "data_needed": "Goods receipt and invoice receipt timestamps, historical processing times.",
+      "risks": "Model accuracy may vary, requiring continuous monitoring and adjustment.",
+      "business_impact": 3,
+      "feasibility": 3,
+      "scalability": 4,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Affects 111,961 cases, 13.9% of total wait time.",
+        "feasibility": "Requires ML model development, but data exists.",
+        "scalability": "Applicable across goods receipt and invoice receipt process.",
+        "user_value": "Speeds up proactive processing but adds model monitoring."
+      },
+      "weighted_score": 3.15,
+      "quadrant": "Deprioritise"
+    },
+    {
+      "id": "UC05",
+      "rank": 6,
+      "title": "Streamline Invoice Receipt Cancellation",
+      "problem": "High rework in 'Cancel Invoice Receipt' loop",
+      "evidence": "Affects 6,424 cases, median delay increase of 968.17 days.",
+      "target_activities": [
+        "Cancel Invoice Receipt"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Redesign the process to include early validation checks before invoice receipt to minimize cancellations.",
+      "kpi": "Reduce median delay increase from 968.17 days by 50%.",
+      "data_needed": "Data on reasons for invoice receipt cancellations, validation criteria.",
+      "risks": "Initial implementation may require significant process changes and training.",
+      "business_impact": 3,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Affects 6,424 cases, median delay increase of 968.17 days.",
+        "feasibility": "Requires significant process redesign and training.",
+        "scalability": "Dependent on validation criteria applicability.",
+        "user_value": "Minimizes cancellations but requires process changes."
+      },
+      "weighted_score": 2.7,
+      "quadrant": "Deprioritise"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearance"
+    }
+  ]
+}

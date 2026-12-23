@@ -1,0 +1,21 @@
+{
+  "model": "google/gemma-3-12b-it",
+  "phase": "judge",
+  "dry_run": false,
+  "steps": {
+    "judge": {
+      "ok": true,
+      "seconds": 457
+    }
+  },
+  "load_seconds": 43,
+  "gpu_gb_after_load": 9.68,
+  "seconds_total": 500,
+  "gpu_gb_peak": 20.8,
+  "llm_stats": {
+    "calls": 5,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 457.0
+  }
+}

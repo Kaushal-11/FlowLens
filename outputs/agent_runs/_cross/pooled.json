@@ -1,0 +1,308 @@
+[
+ {
+  "title": "Automated Invoice Creation Post-Goods Receipt",
+  "problem": "Long waiting time between Record Goods Receipt and Record Invoice Receipt (median 307.683 hours)",
+  "evidence": "Median wait of 307.683 hours (13.9% of total wait) for transition from Record Goods Receipt to Record Invoice Receipt.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement automated rules to trigger invoice creation immediately after goods receipt, reducing manual delays.",
+  "id": "deepseek-r1-distill-qwen-14b:UC02",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "Automated Purchase Order Item Creation",
+  "problem": "High manual effort in Create Purchase Order Item (232,240 events)",
+  "evidence": "232,240 events for Create Purchase Order Item, a manual activity with high case_share (1.0).",
+  "solution_type": "rules/workflow automation",
+  "solution": "Automate the creation of purchase order items based on predefined rules and integration with external systems.",
+  "id": "deepseek-r1-distill-qwen-14b:UC06",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "AI-Powered Invoice Clearance Prediction",
+  "problem": "Long waiting time between Record Invoice Receipt and Clear Invoice (median 866.333 hours)",
+  "evidence": "Median wait of 866.333 hours (33.7% of total wait) for transition from Record Invoice Receipt to Clear Invoice.",
+  "solution_type": "ML prediction",
+  "solution": "Develop a machine learning model to predict invoice clearance times, enabling proactive resolution of bottlenecks.",
+  "id": "deepseek-r1-distill-qwen-14b:UC01",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "Payment Block Automation",
+  "problem": "Long waiting time between Remove Payment Block and Clear Invoice (median 612.067 hours)",
+  "evidence": "Median wait of 612.067 hours (10.3% of total wait) for transition from Remove Payment Block to Clear Invoice.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Automate the removal of payment blocks based on predefined criteria, reducing manual intervention delays.",
+  "id": "deepseek-r1-distill-qwen-14b:UC03",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "Predictive Quantity and Price Adjustment",
+  "problem": "Rework loops due to Change Quantity and Change Price (17,579 and 11,189 cases)",
+  "evidence": "17,579 Change Quantity and 11,189 Change Price cases, contributing 2.52% and 1.53% excess delay respectively.",
+  "solution_type": "ML prediction",
+  "solution": "Develop a predictive model to forecast quantity and price changes, enabling proactive adjustments.",
+  "id": "deepseek-r1-distill-qwen-14b:UC05",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "AI-Driven Purchase Order Approval",
+  "problem": "Rework loop due to Change Approval for Purchase Order (17,579 cases)",
+  "evidence": "4,360 cases with Change Approval for Purchase Order, contributing 0.24% excess delay.",
+  "solution_type": "LLM/document AI",
+  "solution": "Implement a language model to automate purchase order approvals by analyzing and approving documents automatically.",
+  "id": "deepseek-r1-distill-qwen-14b:UC04",
+  "source": "deepseek-r1-distill-qwen-14b"
+ },
+ {
+  "title": "Automate Invoice Clearing",
+  "problem": "Significant delay in 'Clear Invoice' following 'Record Invoice Receipt'.",
+  "evidence": "Median wait of 866.33 hours, accounting for 33.7% of total waiting time. 134,492 cases experience this delay.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a rules-based workflow to automatically clear invoices based on pre-defined criteria (e.g., 3-way match validation, vendor history, invoice amount). This will reduce manual intervention and accelerate the clearing process.",
+  "id": "gemma-3-12b-it:UC01",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Automate 'Remove Payment Block'",
+  "problem": "Significant delay in 'Remove Payment Block' to 'Clear Invoice' (612.07 hours median wait).",
+  "evidence": "Median wait of 612.07 hours, accounting for 10.3% of total wait time. 49,398 cases experience this delay.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Automate the 'Remove Payment Block' process based on pre-defined conditions (e.g., invoice validation, payment terms). This will reduce manual intervention and speed up the invoice clearing process.",
+  "id": "gemma-3-12b-it:UC03",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Predictive Goods Receipt Delay",
+  "problem": "Significant delay between 'Record Goods Receipt' and 'Record Invoice Receipt' (307.68 hours median wait).",
+  "evidence": "Median wait of 307.68 hours, accounting for 13.9% of total wait time. 111,961 cases experience this delay.",
+  "solution_type": "ML prediction",
+  "solution": "Develop an ML model to predict potential delays in goods receipt based on historical data (e.g., vendor performance, material type, seasonality). This allows for proactive intervention and expediting of delayed goods.",
+  "id": "gemma-3-12b-it:UC02",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Automate 'Change Quantity' Resolution",
+  "problem": "Significant rework loop involving 'Change Quantity' (0.0252 excess delay share).",
+  "evidence": "Excess delay share of 0.0252 for 'Change Quantity'. 17,579 cases involve this rework.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a workflow that automatically triggers a review and approval process when a 'Change Quantity' is requested. This ensures timely resolution and reduces the impact on throughput time.",
+  "id": "gemma-3-12b-it:UC04",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Process Redesign: Invoice Receipt to Clear Invoice",
+  "problem": "The largest bottleneck is the transition from 'Record Invoice Receipt' to 'Clear Invoice'.",
+  "evidence": "Median wait of 866.33 hours and accounting for 33.7% of total waiting time.",
+  "solution_type": "process redesign",
+  "solution": "Re-evaluate the entire process flow between 'Record Invoice Receipt' and 'Clear Invoice'. This may involve eliminating unnecessary steps, streamlining approvals, and improving communication between departments.",
+  "id": "gemma-3-12b-it:UC06",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Document AI for 'Change Price'",
+  "problem": "Significant rework loop involving 'Change Price' (0.0153 excess delay share).",
+  "evidence": "Excess delay share of 0.0153 for 'Change Price'. 11,189 cases involve this rework.",
+  "solution_type": "LLM/document AI",
+  "solution": "Utilize document AI to automatically extract price changes from vendor communications and update purchase orders. This reduces manual data entry and improves accuracy.",
+  "id": "gemma-3-12b-it:UC05",
+  "source": "gemma-3-12b-it"
+ },
+ {
+  "title": "Automate Invoice Receipt Processing",
+  "problem": "Long waiting times at 'Record Invoice Receipt' and 'Clear Invoice' activities",
+  "evidence": "134,492 cases with median wait: 866.33 hours at 'Record Invoice Receipt' to 'Clear Invoice' transition",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a workflow that automatically processes invoice receipts, reducing manual intervention and waiting times.",
+  "id": "llama-3-1-8b-instruct:UC01",
+  "source": "llama-3-1-8b-instruct"
+ },
+ {
+  "title": "Streamline Manual Effort in Purchase Order Process",
+  "problem": "Manual touchpoints per case are 4.12, with a total of 1,035,645 touchpoints",
+  "evidence": "Manual touchpoints per case are 4.12, with a total of 1,035,645 touchpoints",
+  "solution_type": "process redesign",
+  "solution": "Redesign the purchase order process to minimize manual touchpoints, reducing effort and increasing efficiency.",
+  "id": "llama-3-1-8b-instruct:UC03",
+  "source": "llama-3-1-8b-instruct"
+ },
+ {
+  "title": "Improve Vendor Invoice Processing",
+  "problem": "Long waiting times at 'Vendor creates invoice' to 'Record Invoice Receipt' transition",
+  "evidence": "95,054 cases with median wait: 112.12 hours at 'Vendor creates invoice' to 'Record Invoice Receipt' transition",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a workflow that streamlines vendor invoice processing, reducing waiting times and increasing efficiency.",
+  "id": "llama-3-1-8b-instruct:UC04",
+  "source": "llama-3-1-8b-instruct"
+ },
+ {
+  "title": "Predict Rework Loops in Purchase Order Process",
+  "problem": "6 reported rework loops affecting 45,810 cases (18.2% of total cases)",
+  "evidence": "6 reported rework loops, with 45,810 cases affected",
+  "solution_type": "ML prediction",
+  "solution": "Develop a predictive model that identifies high-risk purchase orders prone to rework loops, enabling proactive intervention.",
+  "id": "llama-3-1-8b-instruct:UC02",
+  "source": "llama-3-1-8b-instruct"
+ },
+ {
+  "title": "Enhance Approval Process for Purchase Orders",
+  "problem": "Approval touchpoints per case are 0.20, with a total of 50,988 touchpoints",
+  "evidence": "Approval touchpoints per case are 0.20, with a total of 50,988 touchpoints",
+  "solution_type": "process redesign",
+  "solution": "Redesign the approval process for purchase orders to minimize touchpoints, reducing effort and increasing efficiency.",
+  "id": "llama-3-1-8b-instruct:UC05",
+  "source": "llama-3-1-8b-instruct"
+ },
+ {
+  "title": "Automate Invoice Receipt and Clearance",
+  "problem": "High median wait time in 'Record Invoice Receipt \u2192 Clear Invoice' transition (866.33 hours)",
+  "evidence": "134,492 cases, 33.7% of total wait",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement automated invoice matching and clearance based on predefined rules.",
+  "id": "mistral-nemo-instruct-2407:UC01",
+  "source": "mistral-nemo-instruct-2407"
+ },
+ {
+  "title": "Automate Purchase Order Item Creation",
+  "problem": "High manual touchpoints in 'Create Purchase Order Item' activity (232,240)",
+  "evidence": "4.12 manual touchpoints per case",
+  "solution_type": "rules/workflow automation",
+  "solution": "Automate purchase order item creation based on predefined rules or templates.",
+  "id": "mistral-nemo-instruct-2407:UC03",
+  "source": "mistral-nemo-instruct-2407"
+ },
+ {
+  "title": "Predict Invoice Discrepancies",
+  "problem": "High rework case share (18.22%) due to rework loops",
+  "evidence": "6 reported rework loops affecting 45,810 cases",
+  "solution_type": "ML prediction",
+  "solution": "Train a machine learning model to predict invoice discrepancies before invoice receipt.",
+  "id": "mistral-nemo-instruct-2407:UC02",
+  "source": "mistral-nemo-instruct-2407"
+ },
+ {
+  "title": "Redesign Purchase Order Approval Workflow",
+  "problem": "High median wait time in 'Remove Payment Block \u2192 Clear Invoice' transition (612.07 hours)",
+  "evidence": "49,398 cases, 10.3% of total wait",
+  "solution_type": "process redesign",
+  "solution": "Streamline purchase order approval workflow to reduce wait times.",
+  "id": "mistral-nemo-instruct-2407:UC04",
+  "source": "mistral-nemo-instruct-2407"
+ },
+ {
+  "title": "Use LLM for Vendor Invoice Description Extraction",
+  "problem": "High manual touchpoints in 'Record Invoice Receipt' activity (217,515)",
+  "evidence": "4.12 manual touchpoints per case",
+  "solution_type": "LLM/document AI",
+  "solution": "Use a large language model to extract relevant information from vendor invoice descriptions.",
+  "id": "mistral-nemo-instruct-2407:UC05",
+  "source": "mistral-nemo-instruct-2407"
+ },
+ {
+  "title": "Automate Invoice Clearance",
+  "problem": "High waiting time from 'Record Invoice Receipt' to 'Clear Invoice'",
+  "evidence": "Median wait of 866.33 hours, 134,492 cases affected, 33.7% of total wait time.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a rules-based system to automatically clear invoices that meet predefined criteria, reducing manual intervention and wait times.",
+  "id": "phi-4:UC01",
+  "source": "phi-4"
+ },
+ {
+  "title": "Automate Payment Block Removal",
+  "problem": "High waiting time from 'Remove Payment Block' to 'Clear Invoice'",
+  "evidence": "Median wait of 612.07 hours, 49,398 cases affected, 10.3% of total wait time.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Create a workflow automation that triggers payment block removal based on predefined conditions, reducing manual checks.",
+  "id": "phi-4:UC03",
+  "source": "phi-4"
+ },
+ {
+  "title": "Optimize Purchase Order Creation",
+  "problem": "High manual effort in 'Create Purchase Order Item'",
+  "evidence": "232,240 manual touchpoints.",
+  "solution_type": "LLM/document AI",
+  "solution": "Implement document AI to auto-fill purchase order items using historical data and natural language processing.",
+  "id": "phi-4:UC04",
+  "source": "phi-4"
+ },
+ {
+  "title": "Automate Quantity Change Approvals",
+  "problem": "High manual effort in 'Change Quantity' rework loop",
+  "evidence": "Affects 17,579 cases, median delay increase of 27.35 days.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a workflow automation to approve quantity changes based on predefined rules, reducing manual intervention.",
+  "id": "phi-4:UC06",
+  "source": "phi-4"
+ },
+ {
+  "title": "Predictive Goods Receipt Processing",
+  "problem": "Significant waiting time from 'Record Goods Receipt' to 'Record Invoice Receipt'",
+  "evidence": "Median wait of 307.68 hours, 111,961 cases affected, 13.9% of total wait time.",
+  "solution_type": "ML prediction",
+  "solution": "Develop a machine learning model to predict invoice receipt dates based on goods receipt data, enabling proactive processing.",
+  "id": "phi-4:UC02",
+  "source": "phi-4"
+ },
+ {
+  "title": "Streamline Invoice Receipt Cancellation",
+  "problem": "High rework in 'Cancel Invoice Receipt' loop",
+  "evidence": "Affects 6,424 cases, median delay increase of 968.17 days.",
+  "solution_type": "process redesign",
+  "solution": "Redesign the process to include early validation checks before invoice receipt to minimize cancellations.",
+  "id": "phi-4:UC05",
+  "source": "phi-4"
+ },
+ {
+  "title": "Automate Invoice Receipt to Clear Invoice Transition",
+  "problem": "Significant delay between 'Record Invoice Receipt' and 'Clear Invoice' with median wait of 866.3 hours (\u224836 days), contributing 33.7% of total waiting time.",
+  "evidence": "134,492 cases, median wait of 866.3 hours (\u224836 days), contributing 33.7% of total waiting time.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a workflow automation system to trigger 'Clear Invoice' immediately after 'Record Invoice Receipt' where possible, reducing manual intervention and waiting time.",
+  "id": "qwen3-14b:UC01",
+  "source": "qwen3-14b"
+ },
+ {
+  "title": "Automate Goods Receipt to Invoice Receipt Transition",
+  "problem": "Delay between 'Record Goods Receipt' and 'Record Invoice Receipt' with median wait of 307.7 hours (\u224812.8 days), contributing 13.9% of total waiting time.",
+  "evidence": "111,961 cases, median wait of 307.7 hours (\u224812.8 days), contributing 13.9% of total waiting time.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement a rule-based system to automatically trigger 'Record Invoice Receipt' after 'Record Goods Receipt' where applicable, reducing waiting time and manual effort.",
+  "id": "qwen3-14b:UC03",
+  "source": "qwen3-14b"
+ },
+ {
+  "title": "Automate Payment Block Removal to Invoice Clearing",
+  "problem": "Delay between 'Remove Payment Block' and 'Clear Invoice' with median wait of 612.1 hours (\u224825.5 days), contributing 10.3% of total waiting time.",
+  "evidence": "49,398 cases, median wait of 612.1 hours (\u224825.5 days), contributing 10.3% of total waiting time.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Automate the transition from 'Remove Payment Block' to 'Clear Invoice' using predefined rules, reducing waiting time and manual effort.",
+  "id": "qwen3-14b:UC04",
+  "source": "qwen3-14b"
+ },
+ {
+  "title": "Automate Approval Workflows for Purchase Orders",
+  "problem": "Manual approvals are a major component, with 50,988 approval touchpoints, and 'Change Approval for Purchase Order' is the most frequent.",
+  "evidence": "50,988 approval touchpoints across 44,779 cases, with 'Change Approval for Purchase Order' having 7,474 touchpoints.",
+  "solution_type": "rules/workflow automation",
+  "solution": "Implement an automated approval workflow for 'Change Approval for Purchase Order' using predefined rules, reducing manual effort and delays.",
+  "id": "qwen3-14b:UC06",
+  "source": "qwen3-14b"
+ },
+ {
+  "title": "Optimize Manual Touchpoints in Invoice Clearing",
+  "problem": "Manual effort in 'Clear Invoice' is high, with 185,663 touchpoints, and is a major contributor to delays.",
+  "evidence": "185,663 manual touchpoints in 'Clear Invoice', contributing to delays in the 'Record Invoice Receipt' \u2192 'Clear Invoice' transition.",
+  "solution_type": "process redesign",
+  "solution": "Redesign the 'Clear Invoice' process to reduce manual steps, possibly by integrating with external systems or automating approvals.",
+  "id": "qwen3-14b:UC05",
+  "source": "qwen3-14b"
+ },
+ {
+  "title": "Predict and Prevent Rework Loops",
+  "problem": "Rework loops like 'Change Quantity' and 'Cancel Invoice Receipt' add significant delays, with 'Change Quantity' contributing 2.52% of total throughput delay.",
+  "evidence": "17,579 cases for 'Change Quantity' with median excess delay of 27.35 days, contributing 2.52% of total throughput delay.",
+  "solution_type": "ML prediction",
+  "solution": "Use machine learning to predict when 'Change Quantity' or 'Cancel Invoice Receipt' is likely to occur, enabling proactive interventions to prevent rework.",
+  "id": "qwen3-14b:UC02",
+  "source": "qwen3-14b"
+ }
+]

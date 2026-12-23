@@ -1,0 +1,7 @@
+[qwen3-14b] loaded in 267s, GPU 10.28 GB
+[agent:qwen3-14b] summarize done in 161.8s
+[agent:qwen3-14b] propose done in 317.7s
+[agent:qwen3-14b] score done in 158.2s
+[agent:qwen3-14b] rank done in 69.5s
+[agent:qwen3-14b] 6 use cases; top: Automate Invoice Receipt to Clear Invoice Transition (5.0) -> /kaggle/working/flowlens/outputs/agent_runs/qwen3-14b
+[qwen3-14b] invoice check: 100% valid, 91% approved

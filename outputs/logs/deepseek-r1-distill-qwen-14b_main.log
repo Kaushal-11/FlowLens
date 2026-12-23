@@ -1,0 +1,7 @@
+[deepseek-r1-distill-qwen-14b] loaded in 271s, GPU 10.2 GB
+[agent:deepseek-r1-distill-qwen-14b] summarize done in 432.8s
+[agent:deepseek-r1-distill-qwen-14b] propose done in 498.3s
+[agent:deepseek-r1-distill-qwen-14b] score done in 321.3s
+[agent:deepseek-r1-distill-qwen-14b] rank done in 189.9s
+[agent:deepseek-r1-distill-qwen-14b] 6 use cases; top: Automated Invoice Creation Post-Goods Receipt (4.65) -> /kaggle/working/flowlens/outputs/agent_runs/deepseek-r1-distill-qwen-14b
+[deepseek-r1-distill-qwen-14b] invoice check: 100% valid, 39% approved

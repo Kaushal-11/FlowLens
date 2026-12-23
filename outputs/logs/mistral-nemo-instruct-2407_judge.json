@@ -1,0 +1,21 @@
+{
+  "model": "mistralai/Mistral-Nemo-Instruct-2407",
+  "phase": "judge",
+  "dry_run": false,
+  "steps": {
+    "judge": {
+      "ok": true,
+      "seconds": 121
+    }
+  },
+  "load_seconds": 77,
+  "gpu_gb_after_load": 8.31,
+  "seconds_total": 198,
+  "gpu_gb_peak": 27.26,
+  "llm_stats": {
+    "calls": 5,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 120.8
+  }
+}

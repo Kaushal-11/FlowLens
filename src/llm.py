@@ -147,7 +147,9 @@ class HFLocalLLM(BaseLLM):
 
     def __init__(self, model, max_new_tokens, json_retries, load_in_4bit=True,
                  batch_size=16, hf_token=None, reasoning_token_multiplier=4,
-                 reasoning_max_new_tokens=16000):
+                 reasoning_max_new_tokens=16000, weights=None):
+        """`weights`: optional repo with the same model already quantized to 4-bit (smaller
+        download). The tokenizer and chat template still come from `model`."""
         super().__init__(model, max_new_tokens, json_retries)
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -167,8 +169,12 @@ class HFLocalLLM(BaseLLM):
 
         kwargs = {"token": token, "dtype": compute}
         if cuda:
-            kwargs["device_map"] = "auto"
-        if load_in_4bit and cuda:
+            # Several GPUs (Kaggle T4 x2): split the layers evenly, so each GPU keeps room for
+            # activations. "auto" would fill GPU 0 first and run out of memory there.
+            kwargs["device_map"] = "balanced" if torch.cuda.device_count() > 1 else "auto"
+        source = weights or model
+        prequantized = weights is not None
+        if load_in_4bit and cuda and not prequantized:
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -184,10 +190,14 @@ class HFLocalLLM(BaseLLM):
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
         try:
-            self.m = AutoModelForCausalLM.from_pretrained(model, **kwargs)
+            self.m = AutoModelForCausalLM.from_pretrained(source, **kwargs)
         except ValueError:  # e.g. Gemma 3 12B is registered as an image-text-to-text model
             from transformers import AutoModelForImageTextToText
-            self.m = AutoModelForImageTextToText.from_pretrained(model, **kwargs)
+            self.m = AutoModelForImageTextToText.from_pretrained(source, **kwargs)
+        if cuda:  # pre-quantized repos may carry another compute dtype (e.g. bfloat16)
+            for mod in self.m.modules():
+                if hasattr(mod, "compute_dtype") and type(mod).__name__ == "Linear4bit":
+                    mod.compute_dtype = compute
         self.m.eval()
 
     def _prompt(self, conv: list[dict]) -> str:
@@ -208,16 +218,21 @@ class HFLocalLLM(BaseLLM):
             self.torch.manual_seed(42)
         out = []
         s = 0
+        t0 = time.time()
         while s < len(texts):
             chunk = texts[s:s + self.batch_size]
             out += self._generate_chunk(chunk, max_new_tokens, sampling)
             s += len(chunk)
+            if len(texts) > self.batch_size:  # progress for long batch jobs (invoice check)
+                print(f"[{self.slug}] {s}/{len(texts)} prompts done, "
+                      f"{(time.time() - t0) / 60:.1f} min", flush=True)
         return out
 
     def _generate_chunk(self, chunk, max_new_tokens, sampling):
         """Generate one batch. On CUDA out-of-memory, halve the batch and retry, and keep
         the smaller batch size for the rest of the run. A single prompt that does not fit
         raises, so the caller can mark that step as failed."""
+        oom = None
         try:
             enc = self.tok(chunk, return_tensors="pt", padding=True,
                            add_special_tokens=False).to(self.m.device)
@@ -226,18 +241,21 @@ class HFLocalLLM(BaseLLM):
                                       pad_token_id=self.tok.pad_token_id)
             new = gen[:, enc["input_ids"].shape[1]:]
             return self.tok.batch_decode(new, skip_special_tokens=True)
-        except self.torch.cuda.OutOfMemoryError:
-            enc = gen = None  # drop references so the memory can be freed
-            gc.collect()
-            self.torch.cuda.empty_cache()
-            self.stats["oom_splits"] = self.stats.get("oom_splits", 0) + 1
-            if len(chunk) == 1:
-                raise
-            half = len(chunk) // 2
-            self.batch_size = max(1, half)
-            print(f"[{self.slug}] CUDA out of memory: batch {len(chunk)} -> {half}", flush=True)
-            return (self._generate_chunk(chunk[:half], max_new_tokens, sampling)
-                    + self._generate_chunk(chunk[half:], max_new_tokens, sampling))
+        except self.torch.cuda.OutOfMemoryError as e:
+            oom = repr(e)[:300]
+        # Retry outside the except block: while the exception is alive, its traceback keeps
+        # the failed batch's tensors in memory, and every smaller retry would run out too.
+        enc = gen = new = None
+        gc.collect()
+        self.torch.cuda.empty_cache()
+        self.stats["oom_splits"] = self.stats.get("oom_splits", 0) + 1
+        if len(chunk) == 1:
+            raise self.torch.cuda.OutOfMemoryError(oom)
+        half = len(chunk) // 2
+        self.batch_size = max(1, half)
+        print(f"[{self.slug}] CUDA out of memory: batch {len(chunk)} -> {half}", flush=True)
+        return (self._generate_chunk(chunk[:half], max_new_tokens, sampling)
+                + self._generate_chunk(chunk[half:], max_new_tokens, sampling))
 
     def close(self):
         del self.m

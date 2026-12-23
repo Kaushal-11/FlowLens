@@ -1,0 +1,25 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "phase": "main",
+  "dry_run": false,
+  "steps": {
+    "agent": {
+      "ok": true,
+      "seconds": 293
+    },
+    "invoice": {
+      "ok": true,
+      "seconds": 270
+    }
+  },
+  "load_seconds": 134,
+  "gpu_gb_after_load": 5.91,
+  "seconds_total": 697,
+  "gpu_gb_peak": 12.65,
+  "llm_stats": {
+    "calls": 344,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 563.6
+  }
+}

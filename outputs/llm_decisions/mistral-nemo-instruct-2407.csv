@@ -1,0 +1,341 @@
+request_id,decision,reason,valid
+4508053036_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1622).",True
+4508053052_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1739).",True
+4508053070_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508053088_00100|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1617).",True
+4508053135_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508053135_00090|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508053220_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1429).",True
+4508053220_00080|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=1 (but has_goods_receipt=true)",True
+4508053273_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is 0.283, but no rework detected in this case.",True
+4508053314_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.177).",True
+4508053315_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0522).",True
+4508053315_00150|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0522).",True
+4508053650_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508053651_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508053651_00010|1,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508053652_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508053656_00170|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.2729).",True
+4508053656_00300|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508053656_00410|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Assumption: No receipt or price/quantity problems.",True
+4508053712_00080|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508053712_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508053712_00120|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508053712_00120|1,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508053782_00050|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508053847_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0652).",True
+4508053847_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0652).",True
+4508053874_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and low vendor rework rate (vendor_rework_rate: 0.1548).",True
+4508053894_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054016_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508054099_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2358).",True
+4508054253_01400|1,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.0941).",True
+4508054255_00150|1,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508054255_00160|1,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054255_00210|1,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054263_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508054263_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054263_00100|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054263_00240|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054264_00190|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508054391_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508054427_00250|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508054427_00410|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508054487_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2377).",True
+4508054660_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2377).",True
+4508054685_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1908).",True
+4508054822_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055042_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1276).",True
+4508055106_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1678).",True
+4508055109_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1006).",True
+4508055205_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055206_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055238_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055239_00050|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508055239_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508055269_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1622).",True
+4508055283_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508055474_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.15).",True
+4508055530_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055604_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055604_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055605_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055605_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055616_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508055738_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1548).",True
+4508055813_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1216).",True
+4508055814_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0652).",True
+4508055818_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.25) and they have a history with us (12 cases).",True
+4508055846_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0963).",True
+4508055950_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1026).",True
+4508055957_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1496).",True
+4508056211_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508056501_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508056589_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1678), and no invoice cancellations before (0).",True
+4508056612_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor rework rate is low (vendor_rework_rate: 0.181).",True
+4508056922_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1618).",True
+4508057157_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508057188_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), and low rework rate (0.1617) for the vendor.",True
+4508057272_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508057485_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508057535_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508057552_00010|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.2199).",True
+4508057552_00050|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=1 (but has_goods_receipt=true)",True
+4508057552_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2199).",True
+4508057552_00080|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2199).",True
+4508057728_00260|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1411).",True
+4508057870_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.231).",True
+4508057948_00160|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1548).",True
+4508057984_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), low rework rate (0.1251), and sufficient history (6580 cases) with the vendor.",True
+4508058064_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058166_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508058168_00050|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1617).",True
+4508058169_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1617).",True
+4508058169_00120|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1617).",True
+4508058188_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1389).",True
+4508058194_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508058292_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2032).",True
+4508058292_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2032).",True
+4508058355_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508058355_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058356_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508058402_00190|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508058402_00220|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058474_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0606).",True
+4508058498_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508058686_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 2, but has_goods_receipt: true, invoice_receipts_before: 1). Assumed no receipt problem.",True
+4508058688_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058706_00050|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.0522).",True
+4508058734_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508058878_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 2). Vendor rework rate is low (0.1124).",True
+4508058909_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.181).",True
+4508058909_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508058915_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.2032).",True
+4508058917_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1678).",True
+4508058917_00230|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1678).",True
+4508058938_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058981_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058982_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508058990_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1304).",True
+4508059007_00170|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508059334_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2308).",True
+4508059663_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1617).",True
+4508059746_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508059746_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508059932_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), low rework rate (0.177), and sufficient history (1328 cases) with vendor.",True
+4508060113_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1617).",True
+4508060130_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508060230_00130|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508060230_00160|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.2335).",True
+4508060241_00180|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1548).",True
+4508060399_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508060606_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0345).",True
+4508060606_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0345).",True
+4508060705_00100|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508060800_00130|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only one receipt before. Vendor's rework rate is low (0.1251).",True
+4508060809_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1188).",True
+4508060862_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2358).",True
+4508061146_00290|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1678).",True
+4508061146_00310|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1678).",True
+4508061146_00370|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1678).",True
+4508061204_00280|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one invoice receipt before (invoice_receipts_before: 1).",True
+4508061279_00130|1,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061279_00230|1,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508061279_00240|1,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508061279_00310|1,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508061294_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2729).",True
+4508061294_00240|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2729).",True
+4508061344_00160|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508061666_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.0963).",True
+4508061695_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508061804_00070|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061808_00170|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1678).",True
+4508061813_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only one receipt before. Vendor's rework rate is low (0.0963).",True
+4508061817_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2917).",True
+4508061834_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061836_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.204).",True
+4508061843_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1276).",True
+4508061857_00090|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508061857_00130|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508061857_00160|0,APPROVE,"No price or quantity changes before (0 in both cases), low rework rate (0.1251), and sufficient history (6580 cases) with vendor.",True
+4508061857_00180|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061858_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061951_00130|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508061954_00230|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1548).",True
+4508062002_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1618).",True
+4508062031_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508062256_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508062286_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1841).",True
+4508062397_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508062420_00200|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0522).",True
+4508062499_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508062526_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0963).",True
+4508062540_00080|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1983).",True
+4508062551_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1841).",True
+4508062720_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1411).",True
+4508062819_00080|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1951).",True
+4508062944_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 1, quantity_changes_before: 1), and no invoice cancellations before (invoice_cancellations_before: 0).",True
+4508062954_00010|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.0345).",True
+4508062988_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508062990_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508063020_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508063020_00070|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508063082_00230|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1251).",True
+4508063144_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1678).",True
+4508063179_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.2857).",True
+4508063215_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508063321_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508063346_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508063346_00130|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508063346_00190|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508063346_00230|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and only 1 receipt before.",True
+4508063346_00240|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508063418_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.177).",True
+4508063442_00140|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2335).",True
+4508063444_00070|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 2). Vendor rework rate is acceptable (0.1548).",True
+4508063517_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508063530_00010|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.1304).",True
+4508063592_00001|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.0902).",True
+4508063757_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1841).",True
+4508063841_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508064026_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508064042_00180|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1678).",True
+4508064086_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.177).",True
+4508064211_00080|0,APPROVE,"No price or quantity changes before (0 in both cases), low rework rate (0.1548), and no invoice cancellations before.",True
+4508064236_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1766).",True
+4508064239_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508064239_00020|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.2408).",True
+4508064350_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064362_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2607).",True
+4508064434_00150|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1678).",True
+4508064448_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1188).",True
+4508064610_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064610_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064610_00180|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064610_00230|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064612_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508064649_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508064659_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1453).",True
+4508064757_00070|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=1 (but has_goods_receipt=true)",True
+4508064757_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508064757_00090|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508064860_00020|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=1 (but has_goods_receipt=true)",True
+4508064860_00060|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508064967_00120|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508065018_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2105).",True
+4508065045_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508065058_00090|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.2729).",True
+4508065439_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508065454_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508065457_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508065504_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one invoice receipt before (invoice_receipts_before: 1).",True
+4508065507_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508065513_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508065566_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508065629_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508065884_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1951), and no invoice cancellations before (0).",True
+4508065926_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508066102_00050|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.2199).",True
+4508066161_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0). No invoice cancellations before (invoice_cancellations_before: 0). Goods receipt exists (has_goods_receipt: true).",True
+4508066292_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066292_00090|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=0. No invoice cancellations before: invoice_cancellations_before=0. Goods receipt exists: has_goods_receipt=true.",True
+4508066296_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508066299_00200|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066325_00150|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066435_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066435_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066471_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508066505_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508066542_00130|0,APPROVE,"No price or quantity changes before (price_changes_before: 1, quantity_changes_before: 0), no invoice cancellations before (invoice_cancellations_before: 0), and only one invoice receipt before (invoice_receipts_before: 1).",True
+4508066542_00260|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2729).",True
+4508066542_00320|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2729).",True
+4508066621_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508066658_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0963).",True
+4508066699_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508066937_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508066968_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508067056_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.0845).",True
+4508067084_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1841).",True
+4508067119_00090|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1548).",True
+4508067120_00070|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508067120_00130|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1548).",True
+4508067176_00060|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0451).",True
+4508067176_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0451).",True
+4508067270_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508067330_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508067388_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508067410_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.2759).",True
+4508067413_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2759).",True
+4508067557_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1617).",True
+4508067557_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1617).",True
+4508067680_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor rework rate is low (0.1).",True
+4508067758_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508067823_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1617).",True
+4508067914_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1841).",True
+4508067922_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1678).",True
+4508067954_00130|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508067980_00010|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.1017).",True
+4508067987_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1548).",True
+4508067990_00100|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508067990_00130|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1548).",True
+4508067994_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1548).",True
+4508067997_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1548).",True
+4508067997_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1548).",True
+4508068055_00110|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508068139_00060|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1951).",True
+4508068186_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508068329_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508068329_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508068330_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508068357_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508068357_00140|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1951).",True
+4508068364_00010|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is acceptable (0.1709).",True
+4508068673_00080|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor rework rate is low (vendor_rework_rate: 0.1251).",True
+4508068737_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508068772_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508068788_00310|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508068826_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508068869_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2199).",True
+4508068903_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508068977_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1617).",True
+4508069024_00050|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508069242_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0451).",True
+4508069285_00240|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1951), and no invoice cancellations before (0).",True
+4508069296_00070|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508069296_00100|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508069296_00120|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508069296_00290|0,APPROVE,"No price or quantity changes before (0 in both cases), rework rate low (0.1251), and no invoice cancellations before.",True
+4508069298_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508069298_00100|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508069414_00230|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate is low (0.1951).",True
+4508069477_00100|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0675).",True
+4508069658_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1429).",True
+4508069765_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0522).",True
+4508069862_00090|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508069872_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.107).",True
+4508069916_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0442).",True
+4508069916_00020|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0442).",True
+4508069916_00050|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0442).",True
+4508070001_00090|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1548).",True
+4508070051_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508070304_00060|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1951).",True
+4508070334_00040|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508070484_00010|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor rework rate is low (0.1).",True
+4508070492_00040|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2639).",True
+4508070556_00190|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1678).",True
+4508070599_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1).",True
+4508070635_00030|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508070636_00010|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508070705_00110|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1951).",True
+4508070915_00020|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508070915_00060|0,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one receipt before (invoice_receipts_before: 1). Vendor's rework rate is low (vendor_rework_rate: 0.1251).",True
+4508070915_00070|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1251).",True
+4508071028_00090|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.0902).",True
+4508071313_00030|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2132).",True
+4508071412_00220|0,APPROVE,"No price or quantity issues: price_changes_before=0, quantity_changes_before=1 (but has_goods_receipt=true)",True
+4508071493_00040|0,APPROVE,"No price or quantity issues (price_changes_before: 0, quantity_changes_before: 1, invoice_cancellations_before: 0, invoice_receipts_before: 1). Vendor rework rate (0.2222) is acceptable.",True
+4508071952_00050|2,APPROVE,"No price or quantity changes before (price_changes_before: 0, quantity_changes_before: 0), and only one invoice receipt before (invoice_receipts_before: 1).",True
+4508072571_00120|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1943).",True
+4508072571_00130|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 invoice receipt before. Vendor's rework rate is low (0.1943).",True
+4508072787_00050|0,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.2408).",True
+4508074932_00010|1,APPROVE,"No price or quantity changes before (0 in both cases), no invoice cancellations, and only 1 receipt before. Vendor's rework rate is low (0.1538).",True

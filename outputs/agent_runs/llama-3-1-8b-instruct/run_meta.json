@@ -1,0 +1,18 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "provider": "hf_local",
+  "status": "ok",
+  "seconds_total": 293.3,
+  "seconds_by_node": {
+    "summarize": 61.9,
+    "propose": 116.1,
+    "score": 76.3,
+    "rank": 38.8
+  },
+  "llm_stats": {
+    "calls": 4,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 293.2
+  }
+}

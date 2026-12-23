@@ -1,0 +1,18 @@
+{
+  "model": "microsoft/phi-4",
+  "provider": "hf_local",
+  "status": "ok",
+  "seconds_total": 520.0,
+  "seconds_by_node": {
+    "summarize": 129.9,
+    "propose": 207.6,
+    "score": 115.3,
+    "rank": 67.2
+  },
+  "llm_stats": {
+    "calls": 4,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 519.8
+  }
+}

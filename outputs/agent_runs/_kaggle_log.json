@@ -1,0 +1,95 @@
+[
+  {
+    "model": "Qwen/Qwen3-14B",
+    "phase": "main",
+    "exit_code": 0,
+    "reused": true
+  },
+  {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "phase": "main",
+    "exit_code": 0,
+    "reused": true
+  },
+  {
+    "model": "mistralai/Mistral-Nemo-Instruct-2407",
+    "phase": "main",
+    "exit_code": 0,
+    "reused": true
+  },
+  {
+    "model": "microsoft/phi-4",
+    "phase": "main",
+    "exit_code": 0,
+    "reused": true
+  },
+  {
+    "model": "google/gemma-3-12b-it",
+    "phase": "main",
+    "exit_code": 0,
+    "minutes": 49.2,
+    "steps_ok": {
+      "invoice": true
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "phase": "main",
+    "exit_code": 0,
+    "reused": true
+  },
+  {
+    "model": "Qwen/Qwen3-14B",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 4.9,
+    "steps_ok": {
+      "judge": true
+    }
+  },
+  {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 12.9,
+    "steps_ok": {
+      "judge": true
+    }
+  },
+  {
+    "model": "mistralai/Mistral-Nemo-Instruct-2407",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 3.3,
+    "steps_ok": {
+      "judge": true
+    }
+  },
+  {
+    "model": "microsoft/phi-4",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 5.4,
+    "steps_ok": {
+      "judge": true
+    }
+  },
+  {
+    "model": "google/gemma-3-12b-it",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 8.4,
+    "steps_ok": {
+      "judge": true
+    }
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "phase": "judge",
+    "exit_code": 0,
+    "minutes": 14.0,
+    "steps_ok": {
+      "judge": true
+    }
+  }
+]

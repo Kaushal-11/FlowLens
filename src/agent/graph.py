@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from src.agent import prompts
 from src.agent.scoring import rank, sensitivity
 from src.common import load_config, out_dir
-from src.llm import BaseLLM, get_llm
+from src.llm import BaseLLM, LLMError, get_llm
 
 # ------------------------------------------------------------ schemas
 
@@ -216,17 +216,30 @@ def run(llm: BaseLLM | None = None, out: Path | None = None) -> State:
     return state
 
 
-def cross_score(llm: BaseLLM, pooled: list[dict], brief: str, out: Path) -> list[dict]:
-    """Have `llm` score a pooled list of use cases from several models (judge agreement)."""
+def cross_score(llm: BaseLLM, pooled: list[dict], brief: str, out: Path,
+                chunk_size: int = 8) -> list[dict]:
+    """Have `llm` score a pooled list of use cases from several models (judge agreement).
+
+    The pool is scored `chunk_size` use cases per prompt: one prompt with all of them is long
+    enough to run out of GPU memory on a 16 GB card (attention grows with the square of length).
+    Scores are absolute (the 1-5 rubric), so chunks are comparable."""
     slim = [{k: u[k] for k in ("id", "title", "problem", "evidence", "solution_type", "solution")}
             for u in pooled]
-    prompt = prompts.SCORE.format(use_cases=json.dumps(slim, indent=1), brief=brief) + (
-        "\n\nReturn only the four integer scores per use case, no rationale.")
-    res = llm.complete(prompt, ScoreOnlyList, max_new_tokens=max(3000, 60 * len(slim)))
-    scores = [s.model_dump() for s in res.scores]
-    missing = {u["id"] for u in pooled} - {s["id"] for s in scores}
+    chunks = [slim[i:i + chunk_size] for i in range(0, len(slim), chunk_size)]
+    prompts_ = [prompts.SCORE.format(use_cases=json.dumps(c, indent=1), brief=brief)
+                + "\n\nReturn only the four integer scores per use case, no rationale."
+                for c in chunks]
+    results = llm.complete_batch(prompts_, ScoreOnlyList,
+                                 max_new_tokens=max(1500, 80 * chunk_size))
+    scores = [s.model_dump() for r in results if r is not None for s in r.scores]
+    if not scores:
+        raise LLMError(f"{llm.slug}: no valid scores in any chunk")
+    ids = {u["id"] for u in pooled}
+    scores = [s for s in scores if s["id"] in ids]
+    missing = ids - {s["id"] for s in scores}
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"judge": llm.model, "missing": sorted(missing), "scores": scores},
+    out.write_text(json.dumps({"judge": llm.model, "chunk_size": chunk_size,
+                               "missing": sorted(missing), "scores": scores},
                               indent=2), encoding="utf-8")
     return scores
 

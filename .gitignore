@@ -15,3 +15,4 @@ n8n/data/
 
 # Kaggle bundle is a build artifact (python kaggle/make_bundle.py)
 kaggle/*.zip
+kaggle/runs/

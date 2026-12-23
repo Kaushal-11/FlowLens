@@ -1,0 +1,2 @@
+[deepseek-r1-distill-qwen-14b] loaded in 104s, GPU 9.93 GB
+[deepseek-r1-distill-qwen-14b] CUDA out of memory: batch 5 -> 2

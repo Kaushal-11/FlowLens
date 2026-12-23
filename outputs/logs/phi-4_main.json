@@ -1,0 +1,25 @@
+{
+  "model": "microsoft/phi-4",
+  "phase": "main",
+  "dry_run": false,
+  "steps": {
+    "agent": {
+      "ok": true,
+      "seconds": 520
+    },
+    "invoice": {
+      "ok": true,
+      "seconds": 667
+    }
+  },
+  "load_seconds": 266,
+  "gpu_gb_after_load": 9.82,
+  "seconds_total": 1453,
+  "gpu_gb_peak": 18.69,
+  "llm_stats": {
+    "calls": 344,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 1186.8
+  }
+}

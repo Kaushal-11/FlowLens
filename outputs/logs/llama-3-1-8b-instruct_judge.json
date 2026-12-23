@@ -1,0 +1,21 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "phase": "judge",
+  "dry_run": false,
+  "steps": {
+    "judge": {
+      "ok": true,
+      "seconds": 729
+    }
+  },
+  "load_seconds": 43,
+  "gpu_gb_after_load": 5.7,
+  "seconds_total": 772,
+  "gpu_gb_peak": 22.47,
+  "llm_stats": {
+    "calls": 7,
+    "json_retries": 2,
+    "json_failures": 1,
+    "seconds": 729.3
+  }
+}

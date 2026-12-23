@@ -1,0 +1,7 @@
+[phi-4] loaded in 266s, GPU 9.82 GB
+[agent:phi-4] summarize done in 129.9s
+[agent:phi-4] propose done in 207.6s
+[agent:phi-4] score done in 115.3s
+[agent:phi-4] rank done in 67.2s
+[agent:phi-4] 6 use cases; top: Automate Invoice Clearance (4.7) -> /kaggle/working/flowlens/outputs/agent_runs/phi-4
+[phi-4] invoice check: 100% valid, 44% approved

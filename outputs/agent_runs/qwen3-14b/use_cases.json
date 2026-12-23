@@ -1,0 +1,221 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 6,
+  "ranked": [
+    {
+      "id": "UC01",
+      "rank": 1,
+      "title": "Automate Invoice Receipt to Clear Invoice Transition",
+      "problem": "Significant delay between 'Record Invoice Receipt' and 'Clear Invoice' with median wait of 866.3 hours (\u224836 days), contributing 33.7% of total waiting time.",
+      "evidence": "134,492 cases, median wait of 866.3 hours (\u224836 days), contributing 33.7% of total waiting time.",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a workflow automation system to trigger 'Clear Invoice' immediately after 'Record Invoice Receipt' where possible, reducing manual intervention and waiting time.",
+      "kpi": "Reduce median wait time between 'Record Invoice Receipt' and 'Clear Invoice' by 20-30%.",
+      "data_needed": "Invoice data, purchase order details, and clearing rules.",
+      "risks": "Potential errors in automated clearing if data is incomplete or inconsistent.",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "UC01 addresses the largest wait (33.7% of total waiting time) with 134,492 cases.",
+        "feasibility": "Rules over fields already in the log; workflow automation is standard.",
+        "scalability": "Applies to all invoice clearing cases across company codes and item categories.",
+        "user_value": "Removes manual intervention in 'Clear Invoice' and speeds up decision-making."
+      },
+      "weighted_score": 5.0,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 2,
+      "title": "Automate Goods Receipt to Invoice Receipt Transition",
+      "problem": "Delay between 'Record Goods Receipt' and 'Record Invoice Receipt' with median wait of 307.7 hours (\u224812.8 days), contributing 13.9% of total waiting time.",
+      "evidence": "111,961 cases, median wait of 307.7 hours (\u224812.8 days), contributing 13.9% of total waiting time.",
+      "target_activities": [
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a rule-based system to automatically trigger 'Record Invoice Receipt' after 'Record Goods Receipt' where applicable, reducing waiting time and manual effort.",
+      "kpi": "Reduce median wait time between 'Record Goods Receipt' and 'Record Invoice Receipt' by 25-30%.",
+      "data_needed": "Goods receipt data, invoice details, and purchase order information.",
+      "risks": "May not work for cases requiring manual verification or exceptions.",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Reduces 13.9% of total waiting time with 111,961 cases, a major bottleneck.",
+        "feasibility": "Rules over fields already in the log; workflow automation is standard.",
+        "scalability": "Applies to all invoice receipt cases across company codes and item categories.",
+        "user_value": "Reduces manual effort in 'Record Invoice Receipt' but may require exceptions."
+      },
+      "weighted_score": 4.45,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC04",
+      "rank": 3,
+      "title": "Automate Payment Block Removal to Invoice Clearing",
+      "problem": "Delay between 'Remove Payment Block' and 'Clear Invoice' with median wait of 612.1 hours (\u224825.5 days), contributing 10.3% of total waiting time.",
+      "evidence": "49,398 cases, median wait of 612.1 hours (\u224825.5 days), contributing 10.3% of total waiting time.",
+      "target_activities": [
+        "Remove Payment Block",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Automate the transition from 'Remove Payment Block' to 'Clear Invoice' using predefined rules, reducing waiting time and manual effort.",
+      "kpi": "Reduce median wait time between 'Remove Payment Block' and 'Clear Invoice' by 20-25%.",
+      "data_needed": "Payment block data, invoice details, and clearing rules.",
+      "risks": "May require manual overrides for complex or exceptional cases.",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "Reduces 10.3% of total waiting time with 49,398 cases, a significant bottleneck.",
+        "feasibility": "Rules over fields already in the log; workflow automation is standard.",
+        "scalability": "Applies to all invoice clearing cases across company codes and item categories.",
+        "user_value": "Reduces manual effort in 'Clear Invoice' but may require manual overrides."
+      },
+      "weighted_score": 4.45,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC06",
+      "rank": 4,
+      "title": "Automate Approval Workflows for Purchase Orders",
+      "problem": "Manual approvals are a major component, with 50,988 approval touchpoints, and 'Change Approval for Purchase Order' is the most frequent.",
+      "evidence": "50,988 approval touchpoints across 44,779 cases, with 'Change Approval for Purchase Order' having 7,474 touchpoints.",
+      "target_activities": [
+        "Change Approval for Purchase Order"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement an automated approval workflow for 'Change Approval for Purchase Order' using predefined rules, reducing manual effort and delays.",
+      "kpi": "Reduce approval touchpoints by 20-30% and improve processing speed.",
+      "data_needed": "Purchase order data, approval rules, and user roles.",
+      "risks": "May not handle complex or high-risk approvals effectively.",
+      "business_impact": 3,
+      "feasibility": 5,
+      "scalability": 4,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Reduces 50,988 approval touchpoints, but not the largest wait or rework loop.",
+        "feasibility": "Rules over fields already in the log; workflow automation is standard.",
+        "scalability": "Applies to purchase order approvals across company codes but may not handle complex cases.",
+        "user_value": "Removes tedious manual approvals and speeds up processing."
+      },
+      "weighted_score": 4.15,
+      "quadrant": "Fill-in"
+    },
+    {
+      "id": "UC05",
+      "rank": 5,
+      "title": "Optimize Manual Touchpoints in Invoice Clearing",
+      "problem": "Manual effort in 'Clear Invoice' is high, with 185,663 touchpoints, and is a major contributor to delays.",
+      "evidence": "185,663 manual touchpoints in 'Clear Invoice', contributing to delays in the 'Record Invoice Receipt' \u2192 'Clear Invoice' transition.",
+      "target_activities": [
+        "Clear Invoice"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Redesign the 'Clear Invoice' process to reduce manual steps, possibly by integrating with external systems or automating approvals.",
+      "kpi": "Reduce manual touchpoints in 'Clear Invoice' by 30-40% and improve throughput time.",
+      "data_needed": "Invoice data, approval workflows, and system integration details.",
+      "risks": "May require changes to existing systems and user training.",
+      "business_impact": 5,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "Reduces 185,663 manual touchpoints in 'Clear Invoice', a major contributor to delays.",
+        "feasibility": "Requires system integration and redesign, which may not be feasible with standard tools.",
+        "scalability": "May require changes to existing systems and may not be generic across all categories.",
+        "user_value": "Removes tedious manual steps in 'Clear Invoice' and improves decision-making."
+      },
+      "weighted_score": 3.8,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC02",
+      "rank": 6,
+      "title": "Predict and Prevent Rework Loops",
+      "problem": "Rework loops like 'Change Quantity' and 'Cancel Invoice Receipt' add significant delays, with 'Change Quantity' contributing 2.52% of total throughput delay.",
+      "evidence": "17,579 cases for 'Change Quantity' with median excess delay of 27.35 days, contributing 2.52% of total throughput delay.",
+      "target_activities": [
+        "Change Quantity",
+        "Cancel Invoice Receipt"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Use machine learning to predict when 'Change Quantity' or 'Cancel Invoice Receipt' is likely to occur, enabling proactive interventions to prevent rework.",
+      "kpi": "Reduce rework cases by 15-20% and decrease excess delay from rework loops.",
+      "data_needed": "Historical rework data, invoice details, and purchase order history.",
+      "risks": "Model may require extensive training and may not generalize well to new cases.",
+      "business_impact": 3,
+      "feasibility": 3,
+      "scalability": 4,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "Reduces 2.52% of total throughput delay with 17,579 cases, but not the largest wait.",
+        "feasibility": "Requires ML training and historical rework data, which may not be fully available.",
+        "scalability": "Generic across rework loops but may need model tuning for different categories.",
+        "user_value": "Reduces rework but may not remove tedious work outright; adds review burden for model adjustments."
+      },
+      "weighted_score": 3.15,
+      "quadrant": "Deprioritise"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt to Clear Invoice Transition"
+    }
+  ]
+}

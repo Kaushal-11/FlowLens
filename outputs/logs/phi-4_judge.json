@@ -1,0 +1,22 @@
+{
+  "model": "microsoft/phi-4",
+  "phase": "judge",
+  "dry_run": false,
+  "steps": {
+    "judge": {
+      "ok": true,
+      "seconds": 225
+    }
+  },
+  "load_seconds": 91,
+  "gpu_gb_after_load": 9.09,
+  "seconds_total": 316,
+  "gpu_gb_peak": 27.28,
+  "llm_stats": {
+    "calls": 5,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 224.5,
+    "oom_splits": 1
+  }
+}

@@ -80,3 +80,36 @@ def test_reasoning_output_is_stripped():
     assert strip_think("<think>x</think> answer") == "answer"
     assert is_reasoning_model("deepseek-ai/DeepSeek-R1-Distill-Qwen-14B")
     assert not is_reasoning_model("mistralai/Mistral-Nemo-Instruct-2407")
+
+
+def test_oom_split_retries_outside_except():
+    """An out-of-memory batch is halved and retried until single prompts fit."""
+    torch = pytest.importorskip("torch")
+    from src.llm import HFLocalLLM
+
+    class Enc(dict):
+        def to(self, _):
+            return self
+
+    class Tok:
+        pad_token_id = 0
+
+        def __call__(self, chunk, **_):
+            return Enc(input_ids=torch.zeros((len(chunk), 1), dtype=torch.long), n=len(chunk))
+
+        def batch_decode(self, new, **_):
+            return ["ok"] * new.shape[0]
+
+    class Model:
+        device = "cpu"
+
+        def generate(self, input_ids, n, **_):
+            if n > 1:
+                raise torch.cuda.OutOfMemoryError("fake OOM")
+            return torch.zeros((1, 2), dtype=torch.long)
+
+    llm = object.__new__(HFLocalLLM)
+    llm.torch, llm.tok, llm.m, llm.batch_size = torch, Tok(), Model(), 4
+    llm.stats, llm.slug = {}, "fake"
+    assert llm._generate_chunk(["a", "b", "c", "d"], 5, {}) == ["ok"] * 4
+    assert llm.batch_size == 1 and llm.stats["oom_splits"] == 3

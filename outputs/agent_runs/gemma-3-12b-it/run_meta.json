@@ -1,0 +1,18 @@
+{
+  "model": "google/gemma-3-12b-it",
+  "provider": "hf_local",
+  "status": "ok",
+  "seconds_total": 830.6,
+  "seconds_by_node": {
+    "summarize": 120.7,
+    "propose": 353.3,
+    "score": 232.4,
+    "rank": 124.2
+  },
+  "llm_stats": {
+    "calls": 4,
+    "json_retries": 0,
+    "json_failures": 0,
+    "seconds": 830.5
+  }
+}

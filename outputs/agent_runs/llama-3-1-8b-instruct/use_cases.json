@@ -1,0 +1,201 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 5,
+  "ranked": [
+    {
+      "id": "UC01",
+      "rank": 1,
+      "title": "Automate Invoice Receipt Processing",
+      "problem": "Long waiting times at 'Record Invoice Receipt' and 'Clear Invoice' activities",
+      "evidence": "134,492 cases with median wait: 866.33 hours at 'Record Invoice Receipt' to 'Clear Invoice' transition",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a workflow that automatically processes invoice receipts, reducing manual intervention and waiting times.",
+      "kpi": "Throughput time at 'Record Invoice Receipt' to 'Clear Invoice' transition, expected to decrease by 30%",
+      "data_needed": "Invoice receipt data, including vendor information and payment details",
+      "risks": "Potential errors in automated processing, requiring additional quality control measures",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "The solution targets the top bottleneck transition, affecting 134,492 cases with a median wait of 866.33 hours.",
+        "feasibility": "The solution requires standard tools and data already in the log, making it feasible to ship an MVP in weeks.",
+        "scalability": "The solution is generic across the whole process, making it scalable without redesign.",
+        "user_value": "The solution removes tedious work for buyers/AP clerks by automating manual intervention and waiting times."
+      },
+      "weighted_score": 5.0,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 2,
+      "title": "Streamline Manual Effort in Purchase Order Process",
+      "problem": "Manual touchpoints per case are 4.12, with a total of 1,035,645 touchpoints",
+      "evidence": "Manual touchpoints per case are 4.12, with a total of 1,035,645 touchpoints",
+      "target_activities": [
+        "Create Purchase Order Item",
+        "Record Goods Receipt",
+        "Record Invoice Receipt",
+        "Clear Invoice",
+        "Remove Payment Block"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Redesign the purchase order process to minimize manual touchpoints, reducing effort and increasing efficiency.",
+      "kpi": "Manual touchpoints per case, expected to decrease by 30%",
+      "data_needed": "Process data, including activity durations and resource utilization",
+      "risks": "Potential process disruptions, requiring careful planning and testing",
+      "business_impact": 5,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "The solution targets manual touchpoints per case, which are 4.12, with a total of 1,035,645 touchpoints.",
+        "feasibility": "The solution requires standard tools and data already in the log, making it feasible to ship an MVP in weeks.",
+        "scalability": "The solution is generic across the whole process, making it scalable without redesign.",
+        "user_value": "The solution removes tedious work for buyers/AP clerks by redesigning the purchase order process to minimize manual touchpoints."
+      },
+      "weighted_score": 5.0,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC04",
+      "rank": 3,
+      "title": "Improve Vendor Invoice Processing",
+      "problem": "Long waiting times at 'Vendor creates invoice' to 'Record Invoice Receipt' transition",
+      "evidence": "95,054 cases with median wait: 112.12 hours at 'Vendor creates invoice' to 'Record Invoice Receipt' transition",
+      "target_activities": [
+        "Vendor creates invoice",
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a workflow that streamlines vendor invoice processing, reducing waiting times and increasing efficiency.",
+      "kpi": "Throughput time at 'Vendor creates invoice' to 'Record Invoice Receipt' transition, expected to decrease by 20%",
+      "data_needed": "Vendor invoice data, including payment details and vendor information",
+      "risks": "Potential errors in automated processing, requiring additional quality control measures",
+      "business_impact": 4,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "The solution targets long waiting times at 'Vendor creates invoice' to 'Record Invoice Receipt' transition, affecting 95,054 cases with a median wait of 112.12 hours.",
+        "feasibility": "The solution requires standard tools and data already in the log, making it feasible to ship an MVP in weeks.",
+        "scalability": "The solution is generic across the whole process, making it scalable without redesign.",
+        "user_value": "The solution removes tedious work for buyers/AP clerks by streamlining vendor invoice processing."
+      },
+      "weighted_score": 4.65,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC02",
+      "rank": 4,
+      "title": "Predict Rework Loops in Purchase Order Process",
+      "problem": "6 reported rework loops affecting 45,810 cases (18.2% of total cases)",
+      "evidence": "6 reported rework loops, with 45,810 cases affected",
+      "target_activities": [
+        "Cancel Invoice Receipt",
+        "Change Quantity",
+        "Change Price",
+        "Change Delivery Indicator",
+        "Change Approval for Purchase Order",
+        "Delete Purchase Order Item"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Develop a predictive model that identifies high-risk purchase orders prone to rework loops, enabling proactive intervention.",
+      "kpi": "Rework loop frequency, expected to decrease by 25%",
+      "data_needed": "Purchase order data, including vendor information, payment details, and historical rework loop data",
+      "risks": "Model overfitting, requiring regular model updates and validation",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 5,
+      "rationale": {
+        "business_impact": "The solution targets 6 reported rework loops affecting 45,810 cases (18.2% of total cases), making it a high-impact solution.",
+        "feasibility": "The solution requires additional data and integrations that do not exist, making it less feasible to ship an MVP in weeks.",
+        "scalability": "The solution is not generic across the whole process, requiring redesign for scalability.",
+        "user_value": "The solution removes tedious work for buyers/AP clerks by predicting high-risk purchase orders prone to rework loops."
+      },
+      "weighted_score": 4.55,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC05",
+      "rank": 5,
+      "title": "Enhance Approval Process for Purchase Orders",
+      "problem": "Approval touchpoints per case are 0.20, with a total of 50,988 touchpoints",
+      "evidence": "Approval touchpoints per case are 0.20, with a total of 50,988 touchpoints",
+      "target_activities": [
+        "Change Approval for Purchase Order"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Redesign the approval process for purchase orders to minimize touchpoints, reducing effort and increasing efficiency.",
+      "kpi": "Approval touchpoints per case, expected to decrease by 25%",
+      "data_needed": "Approval process data, including activity durations and resource utilization",
+      "risks": "Potential process disruptions, requiring careful planning and testing",
+      "business_impact": 1,
+      "feasibility": 5,
+      "scalability": 5,
+      "user_value": 1,
+      "rationale": {
+        "business_impact": "The solution targets approval touchpoints per case, which are 0.20, with a total of 50,988 touchpoints, making it a low-impact solution.",
+        "feasibility": "The solution requires standard tools and data already in the log, making it feasible to ship an MVP in weeks.",
+        "scalability": "The solution is generic across the whole process, making it scalable without redesign.",
+        "user_value": "The solution does not remove tedious work for buyers/AP clerks, as approvals are not a significant bottleneck in the process."
+      },
+      "weighted_score": 2.8,
+      "quadrant": "Fill-in"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Receipt Processing"
+    }
+  ]
+}

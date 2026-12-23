@@ -1,0 +1,2 @@
+[qwen3-14b] loaded in 64s, GPU 9.93 GB
+[qwen3-14b] CUDA out of memory: batch 5 -> 2

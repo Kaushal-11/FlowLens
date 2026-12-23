@@ -1,0 +1,223 @@
+{
+  "model": "google/gemma-3-12b-it",
+  "provider": "hf_local",
+  "weights": {
+    "business_impact": 0.35,
+    "feasibility": 0.3,
+    "user_value": 0.2,
+    "scalability": 0.15
+  },
+  "n_proposed": 6,
+  "ranked": [
+    {
+      "id": "UC01",
+      "rank": 1,
+      "title": "Automate Invoice Clearing",
+      "problem": "Significant delay in 'Clear Invoice' following 'Record Invoice Receipt'.",
+      "evidence": "Median wait of 866.33 hours, accounting for 33.7% of total waiting time. 134,492 cases experience this delay.",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a rules-based workflow to automatically clear invoices based on pre-defined criteria (e.g., 3-way match validation, vendor history, invoice amount). This will reduce manual intervention and accelerate the clearing process.",
+      "kpi": "Reduce median wait time for 'Clear Invoice' by 50% (target: 433.17 hours).",
+      "data_needed": "Invoice data, purchase order data, goods receipt data, vendor master data, pre-defined rules.",
+      "risks": "Incorrect rules could lead to incorrect invoice clearing; requires thorough testing and validation.",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "The 866.33-hour median wait and 33.7% of total waiting time directly impacts throughput, justifying a high score.",
+        "feasibility": "Rules-based automation is feasible with existing data, though thorough testing is needed.",
+        "scalability": "The logic should be generic and applicable across different codes and categories.",
+        "user_value": "Automating clearing removes a significant manual step for AP clerks."
+      },
+      "weighted_score": 4.35,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC03",
+      "rank": 2,
+      "title": "Automate 'Remove Payment Block'",
+      "problem": "Significant delay in 'Remove Payment Block' to 'Clear Invoice' (612.07 hours median wait).",
+      "evidence": "Median wait of 612.07 hours, accounting for 10.3% of total wait time. 49,398 cases experience this delay.",
+      "target_activities": [
+        "Remove Payment Block",
+        "Clear Invoice"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Automate the 'Remove Payment Block' process based on pre-defined conditions (e.g., invoice validation, payment terms). This will reduce manual intervention and speed up the invoice clearing process.",
+      "kpi": "Reduce median wait time for 'Remove Payment Block' by 40% (target: 368.45 hours).",
+      "data_needed": "Invoice data, payment terms, validation rules.",
+      "risks": "Incorrect automation could lead to incorrect payment processing; requires thorough testing and validation.",
+      "business_impact": 5,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 4,
+      "rationale": {
+        "business_impact": "The 612.07-hour median wait and 10.3% of total wait time warrants a high impact score.",
+        "feasibility": "Similar to UC01, rules-based automation is feasible with existing data.",
+        "scalability": "The logic should be generic and applicable across different codes and categories.",
+        "user_value": "Automating 'Remove Payment Block' directly speeds up invoice clearing."
+      },
+      "weighted_score": 4.35,
+      "quadrant": "Quick win"
+    },
+    {
+      "id": "UC02",
+      "rank": 3,
+      "title": "Predictive Goods Receipt Delay",
+      "problem": "Significant delay between 'Record Goods Receipt' and 'Record Invoice Receipt' (307.68 hours median wait).",
+      "evidence": "Median wait of 307.68 hours, accounting for 13.9% of total wait time. 111,961 cases experience this delay.",
+      "target_activities": [
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "solution_type": "ML prediction",
+      "solution": "Develop an ML model to predict potential delays in goods receipt based on historical data (e.g., vendor performance, material type, seasonality). This allows for proactive intervention and expediting of delayed goods.",
+      "kpi": "Reduce the number of cases exceeding 300 hours wait time by 20%.",
+      "data_needed": "Historical goods receipt data, purchase order data, vendor performance data, material master data.",
+      "risks": "Model accuracy depends on data quality and feature engineering; requires ongoing monitoring and retraining.",
+      "business_impact": 4,
+      "feasibility": 3,
+      "scalability": 3,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "A 307.68-hour median wait impacting 13.9% of total wait time is significant.",
+        "feasibility": "Requires ML model development, which is more complex than rules-based automation.",
+        "scalability": "Model accuracy may vary across company codes and item categories, requiring adjustments.",
+        "user_value": "Proactive delay prediction can help buyers expedite goods, but doesn't remove a manual step."
+      },
+      "weighted_score": 3.35,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC04",
+      "rank": 4,
+      "title": "Automate 'Change Quantity' Resolution",
+      "problem": "Significant rework loop involving 'Change Quantity' (0.0252 excess delay share).",
+      "evidence": "Excess delay share of 0.0252 for 'Change Quantity'. 17,579 cases involve this rework.",
+      "target_activities": [
+        "Create Purchase Order Item",
+        "Change Quantity"
+      ],
+      "solution_type": "rules/workflow automation",
+      "solution": "Implement a workflow that automatically triggers a review and approval process when a 'Change Quantity' is requested. This ensures timely resolution and reduces the impact on throughput time.",
+      "kpi": "Reduce the excess delay share of 'Change Quantity' by 50%.",
+      "data_needed": "Purchase order data, quantity change requests, approval workflows.",
+      "risks": "Approval process bottlenecks could still occur; requires optimization of approval workflows.",
+      "business_impact": 3,
+      "feasibility": 4,
+      "scalability": 4,
+      "user_value": 2,
+      "rationale": {
+        "business_impact": "The 0.0252 excess delay share impacting 17,579 cases is notable, but not the largest.",
+        "feasibility": "Workflow automation is feasible with existing data.",
+        "scalability": "The approval process should be adaptable across different contexts.",
+        "user_value": "While it reduces rework, it adds an approval step, potentially increasing burden."
+      },
+      "weighted_score": 3.25,
+      "quadrant": "Fill-in"
+    },
+    {
+      "id": "UC06",
+      "rank": 5,
+      "title": "Process Redesign: Invoice Receipt to Clear Invoice",
+      "problem": "The largest bottleneck is the transition from 'Record Invoice Receipt' to 'Clear Invoice'.",
+      "evidence": "Median wait of 866.33 hours and accounting for 33.7% of total waiting time.",
+      "target_activities": [
+        "Record Invoice Receipt",
+        "Clear Invoice"
+      ],
+      "solution_type": "process redesign",
+      "solution": "Re-evaluate the entire process flow between 'Record Invoice Receipt' and 'Clear Invoice'. This may involve eliminating unnecessary steps, streamlining approvals, and improving communication between departments.",
+      "kpi": "Reduce overall process time by 25%.",
+      "data_needed": "Process maps, stakeholder interviews, time studies.",
+      "risks": "Resistance to change from stakeholders; requires strong change management.",
+      "business_impact": 5,
+      "feasibility": 2,
+      "scalability": 3,
+      "user_value": 2,
+      "rationale": {
+        "business_impact": "Addressing the 866.33-hour median wait and 33.7% of total waiting time is crucial.",
+        "feasibility": "Process redesign is complex and requires significant stakeholder involvement and analysis.",
+        "scalability": "The redesigned process should be adaptable across different company codes and item categories.",
+        "user_value": "While it can improve throughput, it may not directly remove tedious work for buyers/AP clerks."
+      },
+      "weighted_score": 3.2,
+      "quadrant": "Strategic bet"
+    },
+    {
+      "id": "UC05",
+      "rank": 6,
+      "title": "Document AI for 'Change Price'",
+      "problem": "Significant rework loop involving 'Change Price' (0.0153 excess delay share).",
+      "evidence": "Excess delay share of 0.0153 for 'Change Price'. 11,189 cases involve this rework.",
+      "target_activities": [
+        "Create Purchase Order Item",
+        "Change Price"
+      ],
+      "solution_type": "LLM/document AI",
+      "solution": "Utilize document AI to automatically extract price changes from vendor communications and update purchase orders. This reduces manual data entry and improves accuracy.",
+      "kpi": "Reduce the excess delay share of 'Change Price' by 40%.",
+      "data_needed": "Vendor communications (emails, letters), purchase order data.",
+      "risks": "Accuracy of document AI depends on the quality of vendor communications; requires training and validation.",
+      "business_impact": 3,
+      "feasibility": 3,
+      "scalability": 3,
+      "user_value": 3,
+      "rationale": {
+        "business_impact": "The 0.0153 excess delay share impacting 11,189 cases is a smaller issue.",
+        "feasibility": "Document AI implementation requires training and validation, increasing complexity.",
+        "scalability": "Vendor communication formats may vary, impacting accuracy across different vendors.",
+        "user_value": "Automating data entry reduces manual effort, but doesn't directly speed up decisions."
+      },
+      "weighted_score": 3.0,
+      "quadrant": "Deprioritise"
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "dimension": "business_impact",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "business_impact",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "feasibility",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "scalability",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "scalability",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "user_value",
+      "change": "+0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    },
+    {
+      "dimension": "user_value",
+      "change": "-0.10",
+      "top_use_case": "Automate Invoice Clearing"
+    }
+  ]
+}

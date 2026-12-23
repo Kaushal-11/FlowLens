@@ -1,0 +1,341 @@
+request_id,decision,reason,valid
+4508053036_00040|0,ESCALATE,"Vendor has a higher rework rate (16.22%), suggesting potential issues.",True
+4508053052_00020|0,ESCALATE,"The invoice has a high vendor rework rate (17.39%) and has been waiting for 173.33 hours since the previous activity, indicating potential issues.",True
+4508053070_00010|0,ESCALATE,"Vendor rework rate is 6.49%, indicating potential issues. There was a price change before, suggesting possible discrepancies.",True
+4508053088_00100|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor has a 16.17% rework rate but no prior changes or cancellations for this invoice.",True
+4508053135_00030|0,ESCALATE,"Vendor has a high rework rate (0.1251), indicating potential issues with invoice accuracy.",True
+4508053135_00090|0,ESCALATE,"Vendor has a high rework rate (0.1251) and the case has been waiting for 167.37 hours, indicating potential issues.",True
+4508053220_00060|0,APPROVE,"No prior price, quantity, or cancellation issues, and the three-way match is complete after goods receipt.",True
+4508053220_00080|0,ESCALATE,"Vendor has a high rework rate (14.29%) and the invoice has been waiting since the previous activity for 291.33 hours, indicating potential issues that require human review.",True
+4508053273_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data. Vendor rework rate is 0.283, but this invoice has no prior changes or cancellations.",True
+4508053314_00010|0,APPROVE,"No price or quantity changes, and goods receipt exists.",True
+4508053315_00040|0,ESCALATE,"The invoice has a high wait time of 624.35 hours and the vendor has a rework rate of 5.22%, indicating potential issues that require manual review.",True
+4508053315_00150|0,ESCALATE,"The invoice has a high waiting time of 624.35 hours, and the vendor has a rework rate of 5.22%. Although there are no prior price or quantity changes, the waiting time and vendor history suggest potential issues that require human review.",True
+4508053650_00040|0,ESCALATE,Long wait time (337.83 hours) since previous activity suggests potential issues despite no explicit problems in data.,True
+4508053651_00010|0,APPROVE,"No price, quantity, or cancellation changes detected. Vendor history shows rework rate of 12.51%, but current invoice has no issues.",True
+4508053651_00010|1,APPROVE,"No price or quantity changes, and no prior cancellations. Vendor has a goods receipt.",True
+4508053652_00020|0,ESCALATE,"Vendor has a high rework rate (12.51%) and the invoice has been waiting for 723.77 hours since the last activity, indicating potential issues.",True
+4508053656_00170|0,ESCALATE,"Vendor has a high rework rate (0.2729) and the invoice has a price change before, indicating potential issues.",True
+4508053656_00300|0,ESCALATE,"The invoice has a price change and has been waiting 693.32 hours, indicating potential issues.",True
+4508053656_00410|0,ESCALATE,"Vendor has a high rework rate (27.29%) and a history of price changes, indicating potential issues.",True
+4508053712_00080|0,APPROVE,"No price or quantity changes detected. Invoice_receipts_before is 1, indicating prior successful processing. Vendor rework rate is 0.1251, but no issues flagged in current case.",True
+4508053712_00110|0,ESCALATE,"Vendor has a high rework rate of 12.51%, suggesting potential issues.",True
+4508053712_00120|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues that may require review.",True
+4508053712_00120|1,APPROVE,"No evidence of price, quantity, or receipt issues; all related changes before are zero.",True
+4508053782_00050|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor history shows no prior changes or cancellations for this invoice.",True
+4508053847_00010|0,APPROVE,"No issues detected in price, quantity, or receipt. Vendor rework rate is 6.52%, but no prior changes or cancellations for this invoice.",True
+4508053847_00030|0,APPROVE,"No evidence of price, quantity, or receipt issues; goods receipt exists.",True
+4508053874_00060|0,ESCALATE,"The vendor has a rework rate of 15.48%, indicating a higher likelihood of issues. The invoice has been waiting for 361.65 hours, suggesting potential problems that require human review.",True
+4508053894_00010|0,ESCALATE,"Vendor has a rework rate of 0.1251, indicating a higher likelihood of issues.",True
+4508054016_00080|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating a higher likelihood of issues. The long wait time (1490.38 hours) and the '3-way match, invoice before GR' category suggest potential discrepancies.",True
+4508054099_00020|0,APPROVE,No price or quantity changes detected; prior invoice was received without issues.,True
+4508054253_01400|1,ESCALATE,"The vendor has a rework rate of 0.0941, indicating a higher risk of issues that may require rework, necessitating manual review.",True
+4508054255_00150|1,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 12.51%, but this case has no prior changes or cancellations.",True
+4508054255_00160|1,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a goods receipt, and no prior changes or cancellations.",True
+4508054255_00210|1,APPROVE,"No issues detected in price, quantity, or receipt. Vendor rework rate is 12.51%, but current invoice has no changes and is properly receipted.",True
+4508054263_00040|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating a higher likelihood of issues. Escalation ensures accuracy and avoids potential payment errors.",True
+4508054263_00070|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues that may require manual review.",True
+4508054263_00100|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor has a rework rate of 0.1251, but no prior invoice cancellations or modifications.",True
+4508054263_00240|0,ESCALATE,"Vendor has a high rework rate (0.1251) and the invoice has waited 1491.73 hours since the previous activity, indicating potential issues.",True
+4508054264_00190|0,ESCALATE,"The invoice has a high vendor rework rate (0.1251) and a long wait time (1483.65 hours) since the previous activity, indicating potential issues that may require human review.",True
+4508054391_00040|0,ESCALATE,Vendor has a high rework rate (16.17%) and the invoice has been waiting for 100.47 hours. Escalation is needed for thorough review.,True
+4508054427_00250|0,ESCALATE,"Vendor has a rework rate of 9.02%, suggesting potential quality or discrepancy history. Escalation ensures accuracy.",True
+4508054427_00410|0,ESCALATE,"The vendor has a rework rate of 9.02%, indicating a higher likelihood of issues. Although there are no apparent discrepancies in this invoice, the rework rate suggests it's safer to escalate for thorough review.",True
+4508054487_00010|0,ESCALATE,"Vendor has a high rework rate (0.2377), indicating potential issues.",True
+4508054660_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data. Vendor's high rework rate (23.77%) is noted, but no current discrepancies detected.",True
+4508054685_00010|0,ESCALATE,"Vendor has a high rework rate of 19.08%, indicating a history of issues requiring correction.",True
+4508054822_00010|0,ESCALATE,Vendor has a high rework rate of 28.57% and the payment block has been waiting for 239.58 hours. Escalation is needed to ensure accuracy.,True
+4508055042_00010|0,APPROVE,"No price, quantity, or receipt issues indicated; flags are zero.",True
+4508055106_00040|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is high, but no current issues flagged for this invoice.",True
+4508055109_00020|0,APPROVE,"No issues detected in the invoice data, including no price or quantity changes, and goods receipt confirmed. Vendor's rework rate (10.06%) and history (716 cases) do not indicate current problems.",True
+4508055205_00020|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues, and the invoice has been waiting for 1709.43 hours since the previous activity.",True
+4508055206_00020|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 12.51%, but no prior changes or cancellations. Goods receipt exists.",True
+4508055238_00030|0,ESCALATE,"The invoice has been waiting for 673.32 hours, which may indicate an issue. Although there are no price, quantity, or receipt changes, the waiting time and vendor's rework rate suggest potential problems.",True
+4508055239_00050|0,ESCALATE,"Vendor has a high rework rate (12.51%) and the case has been waiting for 1394.95 hours since the previous activity, indicating potential issues.",True
+4508055239_00070|0,ESCALATE,Vendor has a high rework rate (12.51%) and the case has been waiting for 1390.97 hours.,True
+4508055269_00020|0,ESCALATE,"Vendor has a 16.22% rework rate, indicating potential issues despite no current discrepancies in price, quantity, or receipt.",True
+4508055283_00030|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating a history of issues. Escalation is needed to ensure accuracy.",True
+4508055474_00010|0,ESCALATE,"Vendor has a 15% rework rate and the invoice has been waiting 218.47 hours since the previous activity, indicating potential issues.",True
+4508055530_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 12.51%, but no prior changes or cancellations. Invoice has a goods receipt.",True
+4508055604_00020|0,ESCALATE,"The wait time since the previous activity is 1392.43 hours, indicating a significant delay. Additionally, the vendor has a rework rate of 12.51%, suggesting potential issues that require verification.",True
+4508055604_00030|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues, and the invoice has been waiting for 1388.55 hours.",True
+4508055605_00020|0,ESCALATE,"Vendor has a rework rate of 0.1251, exceeding the threshold, indicating potential issues.",True
+4508055605_00030|0,APPROVE,"No discrepancies in price, quantity, or receipt. Vendor has a goods receipt and no prior changes.",True
+4508055616_00010|0,APPROVE,"No price or quantity changes, and goods receipt is present.",True
+4508055738_00020|0,ESCALATE,"The invoice has been waiting for 361.65 hours, and the vendor has a 15.48% rework rate.",True
+4508055813_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues; goods receipt exists.",True
+4508055814_00020|0,APPROVE,"No discrepancies in price, quantity, or receipt history. Vendor rework rate is 6.52%, but no prior issues detected for this case.",True
+4508055818_00010|0,ESCALATE,"Vendor has a high rework rate (25%) despite no prior changes, indicating potential issues.",True
+4508055846_00020|0,ESCALATE,"The invoice has been waiting for 891.62 hours since the previous activity, which is a significant delay. Although there is a goods receipt and no prior price or quantity changes, the extended waiting time suggests a potential issue that should be reviewed by an accounts-payable clerk.",True
+4508055950_00020|0,ESCALATE,"Vendor has a rework rate of 10.26%, and the invoice has been waiting 292.7 hours, suggesting potential issues.",True
+4508055957_00020|0,ESCALATE,"Vendor has a rework rate of 14.96%, indicating potential issues.",True
+4508056211_00030|0,APPROVE,"No price or quantity changes, and goods receipt exists, supporting release without escalation.",True
+4508056501_00080|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues.",True
+4508056589_00010|0,ESCALATE,"Vendor has a rework rate of 16.78%, indicating a higher likelihood of issues. The invoice has been waiting for 1484.78 hours since the previous human activity, suggesting potential problems.",True
+4508056612_00020|0,ESCALATE,"The invoice has a price change before, indicating a potential issue that requires review.",True
+4508056922_00010|0,APPROVE,"No price, quantity, or cancellation changes detected. Invoice_receipts_before is 1, indicating no prior issues. Vendor rework rate is 0.1618, but no current discrepancies.",True
+4508057157_00030|0,ESCALATE,High vendor rework rate (12.51%) and long wait time (1483.17 hours) indicate potential issues.,True
+4508057188_00010|0,ESCALATE,Vendor has a high rework rate (16.17%) indicating potential issues with invoice accuracy.,True
+4508057272_00030|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a 12.51% rework rate but no pending changes.",True
+4508057485_00010|0,ESCALATE,"Vendor has a high rework rate of 0.1251, indicating potential issues.",True
+4508057535_00080|0,ESCALATE,"The wait time since the previous handling is 1389.23 hours, which is unusually long and may indicate an underlying issue that requires further investigation.",True
+4508057552_00010|0,ESCALATE,"Vendor has a high rework rate (21.99%) and there was a quantity change before, indicating potential issues.",True
+4508057552_00050|0,ESCALATE,"The vendor has a rework rate of 0.2199, and there was a quantity change before, indicating potential discrepancies.",True
+4508057552_00070|0,ESCALATE,Vendor has a high rework rate (21.99%) suggesting potential issues.,True
+4508057552_00080|0,ESCALATE,"Vendor has a high rework rate of 21.99%, indicating potential issues.",True
+4508057728_00260|0,ESCALATE,"The vendor has a rework rate of 14.11%, indicating a higher likelihood of issues. Escalating ensures thorough verification.",True
+4508057870_00020|0,ESCALATE,"Vendor has a high rework rate (23.1%) and the invoice has been waiting for 501.3 hours, indicating potential issues.",True
+4508057948_00160|0,ESCALATE,"The invoice has been waiting for 295.17 hours since the previous activity, which exceeds the recommended threshold for review.",True
+4508057984_00010|0,APPROVE,"No price, quantity, or receipt issues detected in the data.",True
+4508058064_00010|0,ESCALATE,High vendor rework rate (12.51%) and long wait time (1898.65 hours) suggest potential issues despite no visible discrepancies.,True
+4508058166_00010|0,APPROVE,"No discrepancies in price or quantity, and goods receipt exists. Vendor history shows no recent issues.",True
+4508058168_00050|0,ESCALATE,"The invoice has a quantity change before, indicating a potential discrepancy. The vendor has a high rework rate (16.17%), suggesting past issues. Escalation is needed to verify accuracy.",True
+4508058169_00020|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor rework rate is 16.17%, but no evidence of current issues.",True
+4508058169_00120|0,APPROVE,"No discrepancies in price, quantity, or receipt. Vendor rework rate is 16.17%, but no issues flagged for this invoice.",True
+4508058188_00010|0,ESCALATE,"Vendor has a high rework rate of 13.89% and the invoice has been waiting 1321.82 hours since the previous handling, indicating potential issues.",True
+4508058194_00010|0,ESCALATE,Vendor has a high rework rate (0.177) and the invoice has been waiting for an unusually long time (1434.83 hours).,True
+4508058292_00020|0,ESCALATE,Vendor has a high rework rate (20.32%) indicating potential issues despite no visible discrepancies in current invoice.,True
+4508058292_00070|0,ESCALATE,"The vendor has a high rework rate of 20.32%, indicating potential issues with the invoice that may require manual review.",True
+4508058355_00030|0,ESCALATE,"The invoice has been waiting since the previous activity for 1897.07 hours, indicating a potential issue that may require human review.",True
+4508058355_00070|0,APPROVE,"No evidence of price, quantity, or receipt issues in this case. Vendor has a 12.51% rework rate, but this specific invoice shows no prior changes or cancellations.",True
+4508058356_00020|0,ESCALATE,"Vendor has a high rework rate (12.51%), and the invoice is in the '3-way match, invoice before GR' category, indicating potential issues.",True
+4508058402_00190|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor has a 12.51% rework rate but no changes detected in this case.",True
+4508058402_00220|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 12.51%, but this case has no changes and a goods receipt.",True
+4508058474_00010|0,ESCALATE,"Vendor has a rework rate of 6.06%, and the invoice has been waiting 861.42 hours since the previous activity, indicating potential issues.",True
+4508058498_00050|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor history shows no prior changes to the invoice.",True
+4508058686_00020|0,ESCALATE,"Vendor has a 7.69% rework rate and two prior quantity changes, indicating potential discrepancies.",True
+4508058688_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 12.51% but no specific issues flagged in this case.",True
+4508058706_00050|0,ESCALATE,"Quantity change detected (1), increasing risk of discrepancy.",True
+4508058734_00030|0,APPROVE,"No price, quantity, or receipt issues indicated in the data.",True
+4508058878_00020|0,ESCALATE,High vendor rework rate (0.1124) and long waiting time (358.63 hours) suggest potential issues not captured in current data.,True
+4508058909_00010|0,ESCALATE,Vendor has a high rework rate (0.181) indicating potential issues.,True
+4508058909_00060|0,ESCALATE,"Vendor has a high rework rate (0.181) despite no prior cancellations or changes, necessitating manual review.",True
+4508058915_00020|0,ESCALATE,"Vendor has a high rework rate (20.32%) and a history of quantity changes (1), indicating potential discrepancies.",True
+4508058917_00010|0,APPROVE,"No prior price, quantity, or cancellation changes; goods receipt exists.",True
+4508058917_00230|0,ESCALATE,"Vendor has a high rework rate of 16.78%, indicating potential issues that may require manual review.",True
+4508058938_00030|0,ESCALATE,High vendor rework rate (12.51%) and long wait time (1346.82 hours) suggest potential issues.,True
+4508058981_00030|0,ESCALATE,Vendor has a high rework rate (0.1251) and the invoice has been waiting for a long time (1779.18 hours).,True
+4508058982_00040|0,ESCALATE,"Vendor has a rework rate of 0.1251 and the invoice has been waiting for 1709.28 hours since the previous handling, indicating potential issues.",True
+4508058990_00010|0,APPROVE,"No price, quantity, or receipt issues detected in the data. Vendor has a rework rate of 0.1304 and no prior changes to invoice details.",True
+4508059007_00170|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data. Vendor rework rate is 12.51%, but this invoice has no changes and a goods receipt.",True
+4508059334_00010|0,ESCALATE,Vendor has a high rework rate (23.08%) and the invoice has been waiting for 143.85 hours.,True
+4508059663_00040|0,ESCALATE,Vendor has a higher than average rework rate (16.17%) suggesting potential discrepancies.,True
+4508059746_00030|0,ESCALATE,"Vendor has a high rework rate (19.51%) and the invoice has been waiting for 169.57 hours, indicating potential issues.",True
+4508059746_00050|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 19.51%, but this case has a goods receipt and no prior changes or cancellations.",True
+4508059932_00020|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 17.7%, but no prior issues with this invoice.",True
+4508060113_00050|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 16.17%, but current invoice has no discrepancies.",True
+4508060130_00010|0,APPROVE,"No price or quantity changes, and no prior cancellations. Goods receipt is present.",True
+4508060230_00130|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is high but current case shows no anomalies.",True
+4508060230_00160|0,ESCALATE,"Vendor has a high rework rate (23.35%) and there is a quantity change before, indicating potential issues.",True
+4508060241_00180|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor rework rate is 15.48%, but no prior changes or cancellations.",True
+4508060399_00010|0,APPROVE,"No price or quantity changes, no invoice cancellations, and goods receipt exists, indicating no discrepancies.",True
+4508060606_00010|0,APPROVE,"No issues detected in price, quantity, or receipt data.",True
+4508060606_00020|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 3.45%, but no prior changes or cancellations on this invoice.",True
+4508060705_00100|0,ESCALATE,"Vendor has a high rework rate (0.1251), indicating potential issues despite no recent changes.",True
+4508060800_00130|0,ESCALATE,"Vendor has a high rework rate of 12.51%, indicating potential issues that may require review.",True
+4508060809_00030|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor has a rework rate of 0.1188 but no prior changes or cancellations in this case.",True
+4508060862_00010|0,ESCALATE,High vendor rework rate (23.58%) indicates potential issues despite no detected price or quantity changes.,True
+4508061146_00290|0,APPROVE,"No evidence of price, quantity, or receipt issues beyond resolved changes. Vendor rework rate is 16.78%, but this case shows no current issues.",True
+4508061146_00310|0,ESCALATE,"Vendor has a high rework rate (0.1678) and a quantity change was recorded, indicating potential discrepancies.",True
+4508061146_00370|0,ESCALATE,"Vendor has a high rework rate (0.1678), suggesting potential issues despite no current discrepancies in price or quantity.",True
+4508061204_00280|0,ESCALATE,"Vendor has a high rework rate (0.1679) and there was a price change before, indicating potential issues.",True
+4508061279_00130|1,APPROVE,"No discrepancies in price, quantity, or receipt history; goods receipt exists.",True
+4508061279_00230|1,ESCALATE,"Vendor has a rework rate of 0.1251, indicating a higher likelihood of issues requiring resolution.",True
+4508061279_00240|1,APPROVE,"No price or quantity changes detected, and prior receipt exists.",True
+4508061279_00310|1,ESCALATE,"Vendor has a rework rate of 0.1251, indicating potential issues with invoice accuracy.",True
+4508061294_00020|0,ESCALATE,"Vendor has a high rework rate (27.29%) and the invoice has been waiting 233.63 hours since the previous activity, indicating potential issues.",True
+4508061294_00240|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data. Vendor has a 27.29% rework rate but no prior invoice cancellations or changes.",True
+4508061344_00160|0,ESCALATE,"Vendor has a high rework rate (0.1251), indicating potential issues.",True
+4508061666_00020|0,ESCALATE,"Quantity changes before indicate potential discrepancies, and the vendor's rework rate (0.0963) suggests higher risk.",True
+4508061695_00020|0,ESCALATE,"Vendor has a high rework rate of 12.51%, indicating potential issues.",True
+4508061804_00070|0,APPROVE,"No price, quantity, or receipt issues detected; vendor rework rate is 12.51% but no prior issues for this case.",True
+4508061808_00170|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 16.78%, but no current discrepancies.",True
+4508061813_00010|0,APPROVE,"No price, quantity, or receipt issues detected in the data. Vendor history shows no prior changes or cancellations.",True
+4508061817_00010|0,ESCALATE,"The vendor has a high rework rate of 29.17%, indicating potential issues. Escalation is needed to ensure accuracy.",True
+4508061834_00010|0,ESCALATE,Vendor has a high rework rate (20.4%) indicating potential issues.,True
+4508061836_00010|0,ESCALATE,"Vendor has a high rework rate (20.4%) and the case has been waiting for 357.52 hours since the previous activity, indicating potential issues.",True
+4508061843_00010|0,ESCALATE,"Vendor has a rework rate of 12.76%, indicating a higher likelihood of issues despite no price or quantity changes.",True
+4508061857_00090|0,ESCALATE,"Vendor has a high rework rate of 12.51%, indicating potential issues that require human review.",True
+4508061857_00130|0,ESCALATE,Vendor has a high rework rate (0.1251) and the invoice is being processed again (invoice_receipts_before: 2).,True
+4508061857_00160|0,APPROVE,"No prior price, quantity, or cancellation issues, and a valid goods receipt exists.",True
+4508061857_00180|0,ESCALATE,"Vendor has a 12.51% rework rate and the invoice has been waiting 1350 hours since the previous handling, indicating potential issues.",True
+4508061858_00050|0,ESCALATE,High vendor rework rate (12.51%) and long wait time (1343.73h) suggest potential issues.,True
+4508061951_00130|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 23.35%, but no prior issues in this case.",True
+4508061954_00230|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a rework rate of 0.1548, but current invoice shows no changes.",True
+4508062002_00010|0,APPROVE,"No price or quantity changes, and no invoice cancellations. Goods receipt is present.",True
+4508062031_00020|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 19.51%, but no prior changes or cancellations.",True
+4508062256_00020|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor's rework rate is 9.02%, but no prior changes or cancellations for this invoice.",True
+4508062286_00010|0,APPROVE,"No price, quantity, or receipt issues indicated in the data.",True
+4508062397_00010|0,APPROVE,"No prior price, quantity, or cancellation issues. Goods receipt is present.",True
+4508062420_00200|0,ESCALATE,"Vendor has a 5.22% rework rate, indicating past issues that warrant manual review.",True
+4508062499_00040|0,ESCALATE,"Vendor has a 12.51% rework rate, indicating potential issues despite no recent price or quantity changes.",True
+4508062526_00040|0,APPROVE,"No discrepancies in price, quantity, or receipt data; goods receipt confirmed.",True
+4508062540_00080|0,ESCALATE,"Vendor has a high rework rate (0.1983) and there was a quantity change before, indicating potential discrepancies.",True
+4508062551_00020|0,APPROVE,"No price, quantity, or receipt issues detected; goods receipt is present.",True
+4508062720_00030|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a goods receipt and no prior changes or cancellations.",True
+4508062819_00080|0,ESCALATE,"Vendor has a high rework rate (19.51%) and there was a quantity change before, indicating potential discrepancies.",True
+4508062944_00010|0,ESCALATE,"The invoice has previous price and quantity changes, and the vendor has a high rework rate of 24.08%. These factors suggest potential issues that require manual review.",True
+4508062954_00010|0,ESCALATE,"The invoice has a quantity change before, indicating a potential discrepancy that requires verification.",True
+4508062988_00030|0,ESCALATE,"Vendor has a high rework rate (12.51%) and the invoice has been waiting for 1344.02 hours, suggesting potential issues.",True
+4508062990_00010|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues.",True
+4508063020_00010|0,APPROVE,"No price or quantity changes detected, and goods receipt exists.",True
+4508063020_00070|0,ESCALATE,"Vendor has a rework rate of 16.17%, indicating a higher likelihood of issues.",True
+4508063082_00230|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues. Invoice has been waiting for 1387.8 hours, suggesting possible underlying problems.",True
+4508063144_00020|0,APPROVE,"The invoice has a goods receipt, no price changes, one quantity change, and no cancellations. The wait time is 74.88 hours, but no evidence of issues.",True
+4508063179_00010|0,ESCALATE,"The vendor has a high rework rate of 28.57%, indicating potential issues that require human review.",True
+4508063215_00030|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues despite no current discrepancies in price or quantity.",True
+4508063321_00020|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor rework rate is 12.51%, but no prior changes detected. Goods receipt exists.",True
+4508063346_00110|0,APPROVE,"No price, quantity, or receipt issues detected; goods receipt is present and no prior changes or cancellations.",True
+4508063346_00130|0,ESCALATE,"Vendor has a rework rate of 0.1251, indicating a higher risk of issues.",True
+4508063346_00190|0,ESCALATE,"Vendor has a high rework rate of 12.51%, indicating potential invoice issues.",True
+4508063346_00230|0,ESCALATE,Vendor has a high rework rate (0.1251) and the invoice has been waiting for a long time (1387.73 hours).,True
+4508063346_00240|0,ESCALATE,High vendor rework rate (12.51%) and long waiting time (1388.32 hours) suggest potential issues despite no apparent discrepancies in this case.,True
+4508063418_00010|0,ESCALATE,"Vendor has a high rework rate (17.7%) and a quantity change was recorded before, indicating potential discrepancies.",True
+4508063442_00140|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data.",True
+4508063444_00070|0,ESCALATE,"Vendor has a 15.48% rework rate, indicating potential issues. There was a quantity change before, and the invoice has been waiting for 47.57 hours.",True
+4508063517_00030|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor has goods receipt and no prior changes.",True
+4508063530_00010|0,ESCALATE,"Vendor has a rework rate of 13.04%, and there was a quantity change before, indicating potential discrepancies.",True
+4508063592_00001|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 9.02%, but no recent changes or cancellations.",True
+4508063757_00010|0,APPROVE,"No discrepancies detected: price_changes_before=0, quantity_changes_before=0, invoice_cancellations_before=0. Goods receipt exists.",True
+4508063841_00020|0,ESCALATE,"The vendor's rework rate (0.1488) and the long wait time (308.08 hours) suggest potential issues, necessitating a human review.",True
+4508064026_00040|0,APPROVE,No discrepancies in price or quantity; goods receipt exists. Vendor history shows no prior issues in this case.,True
+4508064042_00180|0,ESCALATE,"Vendor has a rework rate of 16.78%, indicating a higher risk of issues. Although no immediate discrepancies are found, the extended waiting time (306.85 hours) and historical rework suggest caution.",True
+4508064086_00010|0,ESCALATE,"Vendor has a high rework rate of 17.7%, indicating potential issues.",True
+4508064211_00080|0,ESCALATE,"Vendor has a high rework rate (15.48%), and the invoice has been waiting for 119.62 hours since the previous activity. Escalation ensures potential issues are reviewed.",True
+4508064236_00010|0,ESCALATE,"Vendor has a high rework rate (17.66%) and significant case history (2192), indicating potential issues despite no prior price/quantity changes.",True
+4508064239_00010|0,ESCALATE,"The invoice has a price change before, indicating a potential issue that requires verification.",True
+4508064239_00020|0,ESCALATE,"Vendor has a high rework rate (24.08%) and the invoice has been waiting for 243.77 hours, indicating potential issues.",True
+4508064350_00030|0,APPROVE,"No discrepancies in price, quantity, or cancellations. Goods receipt is present.",True
+4508064362_00010|0,APPROVE,"No price or quantity changes before, and goods receipt exists, supporting the invoice.",True
+4508064434_00150|0,ESCALATE,"The vendor has a rework rate of 16.78%, and the invoice has been waiting for 694.98 hours, indicating potential issues.",True
+4508064448_00020|0,APPROVE,"No discrepancies in price, quantity, or receipt data. Vendor rework rate is 11.88%, but no issues flagged in this case.",True
+4508064610_00060|0,APPROVE,"No evidence of price, quantity, or receipt issues. Goods receipt is present, and no prior changes or cancellations.",True
+4508064610_00110|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor history shows no prior changes, and goods receipt is present.",True
+4508064610_00180|0,ESCALATE,"Vendor has a 12.51% rework rate, indicating potential issues that could lead to payment disputes or adjustments.",True
+4508064610_00230|0,ESCALATE,"The vendor has a rework rate of 0.1251, indicating a higher likelihood of issues that may require human review.",True
+4508064612_00080|0,ESCALATE,"The vendor has a rework rate of 0.1251, indicating a higher historical issue rate, and the invoice has been waiting for 1340.67 hours, suggesting potential concerns that require human review.",True
+4508064649_00020|0,APPROVE,"No discrepancies in price or quantity, and goods receipt exists. Vendor rework rate is 15.26%, but no current issues indicated.",True
+4508064659_00010|0,APPROVE,"No price, quantity, or receipt issues detected in the data.",True
+4508064757_00070|0,ESCALATE,"The invoice has a quantity change before, indicating a potential discrepancy. The vendor's high rework rate (19.51%) and the long waiting time (243.48 hours) suggest possible issues that require human review.",True
+4508064757_00080|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 19.51%, but current invoice has no pending changes.",True
+4508064757_00090|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a goods receipt and no prior changes.",True
+4508064860_00020|0,ESCALATE,"High vendor rework rate (12.51%), long wait time (984.22 hours), and potential data inconsistency in item category.",True
+4508064860_00060|0,ESCALATE,"The vendor has a high rework rate (12.51%) and the invoice has been waiting for over 1000 hours since the previous activity, indicating potential issues.",True
+4508064967_00120|0,ESCALATE,"The vendor has a rework rate of 15.48% and the invoice has been waiting for 119.62 hours, indicating potential issues.",True
+4508065018_00020|0,ESCALATE,Vendor has a high rework rate (21.05%) indicating potential issues.,True
+4508065045_00010|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating past issues. Escalation ensures thorough review despite no current discrepancies.",True
+4508065058_00090|0,ESCALATE,"Vendor has a high rework rate (27.29%) and there was a price change before release, indicating potential issues.",True
+4508065439_00060|0,ESCALATE,"Vendor has a high rework rate (19.51%) and the case has waited 242.37 hours since the previous activity, indicating potential issues.",True
+4508065454_00030|0,ESCALATE,"Vendor has a high rework rate (0.1251), suggesting potential issues despite no current discrepancies in price, quantity, or receipt.",True
+4508065457_00020|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a rework rate of 0.1251, but no issues are indicated for this invoice.",True
+4508065504_00020|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data.",True
+4508065507_00020|0,ESCALATE,"Vendor has a high rework rate (0.2408) and a long wait time (243.77h), indicating potential issues.",True
+4508065513_00020|0,ESCALATE,High vendor rework rate (27.59%) indicates potential issues.,True
+4508065566_00020|0,ESCALATE,High vendor rework rate (24.08%) and significant wait time (337.22 hours) suggest potential issues despite no flagged discrepancies.,True
+4508065629_00020|0,ESCALATE,"Vendor has a high rework rate (19.51%) and the time since the previous human activity is 242.37 hours, indicating potential issues.",True
+4508065884_00040|0,APPROVE,"No prior price, quantity, or receipt issues detected for this invoice.",True
+4508065926_00030|0,ESCALATE,"Vendor has a high rework rate (12.51%), indicating potential issues despite no current discrepancies.",True
+4508066102_00050|0,ESCALATE,"The invoice has a quantity change before, indicating a potential issue that requires human review.",True
+4508066161_00010|0,ESCALATE,"Vendor has a high rework rate (0.177) and the invoice has been waiting for 361.68 hours, indicating potential issues.",True
+4508066292_00010|0,ESCALATE,"The vendor has a rework rate of 12.24%, and there have been two price changes before this invoice.",True
+4508066292_00090|0,ESCALATE,Vendor has a 12.24% rework rate and three prior price changes.,True
+4508066296_00010|0,ESCALATE,Vendor has a high rework rate (0.1951) suggesting potential issues.,True
+4508066299_00200|0,APPROVE,"No discrepancies in price, quantity, or receipt history; goods receipt exists.",True
+4508066325_00150|0,APPROVE,"No evidence of price, quantity, or receipt issues; goods receipt exists and no prior changes or cancellations.",True
+4508066435_00010|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is high, but this invoice has no prior changes.",True
+4508066435_00030|0,ESCALATE,"Vendor has a rework rate of 0.1188, indicating a higher likelihood of issues requiring review.",True
+4508066471_00010|0,ESCALATE,Vendor has a high rework rate (24.08%) suggesting potential issues despite no visible changes in price or quantity.,True
+4508066505_00010|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating potential issues.",True
+4508066542_00130|0,ESCALATE,"Vendor rework rate is 27.29%, indicating a history of invoice issues. There was a prior price change, suggesting potential discrepancies. The long wait time and high rework rate warrant human review to avoid errors.",True
+4508066542_00260|0,ESCALATE,"Vendor has a high rework rate (0.2729) and the invoice has been waiting for 239.93 hours, indicating potential issues.",True
+4508066542_00320|0,ESCALATE,High vendor rework rate (27.29%) and significant wait time (239.93 hours) suggest potential issues.,True
+4508066621_00110|0,ESCALATE,"Vendor has a high rework rate (12.51%) and the invoice has been waiting for 1001.78 hours since the last activity, indicating potential issues.",True
+4508066658_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 9.63%, but no specific issues noted for this invoice.",True
+4508066699_00030|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate and history don't indicate current problem.",True
+4508066937_00050|0,ESCALATE,Vendor has a high rework rate (0.1951) indicating potential issues with invoice accuracy.,True
+4508066968_00110|0,APPROVE,"No discrepancies in price, quantity, or receipt data; goods receipt exists and no prior changes or cancellations.",True
+4508067056_00030|0,ESCALATE,"Vendor has a rework rate of 8.45%, indicating potential issues that may require human review.",True
+4508067084_00010|0,APPROVE,"No discrepancies in price, quantity, or receipt history; goods receipt confirmed.",True
+4508067119_00090|0,APPROVE,"No discrepancies in price, quantity, or receipt. Vendor rework rate is 15.48%, but no issues detected for this invoice.",True
+4508067120_00070|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor rework rate is 15.48%, but current case shows no changes or cancellations.",True
+4508067120_00130|0,APPROVE,"No discrepancies in price, quantity, or receipt indicated. Vendor rework rate is 15.48%, but no prior issues flagged for this invoice.",True
+4508067176_00060|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data. Vendor rework rate is 4.51%, but no prior issues noted for this case.",True
+4508067176_00110|0,ESCALATE,"Vendor has a rework rate above 4% (0.0451) and a history of 932 cases, indicating potential issues. The invoice is in a 3-way match category, which accounts for 20% of payment blocks. The amount is significant (6335.00 EUR), and the time since the previous activity (472.95 hours) exceeds the threshold for potential issues.",True
+4508067270_00010|0,ESCALATE,"The vendor has a high rework rate (0.1251) and the invoice has been waiting for 1032.6 hours since the previous activity, indicating potential issues that require human review.",True
+4508067330_00030|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 9.02%, but no prior changes or cancellations.",True
+4508067388_00010|0,ESCALATE,"Vendor has a high rework rate of 24.08%, indicating past issues that may warrant manual review.",True
+4508067410_00030|0,ESCALATE,"High vendor rework rate (27.59%) indicates potential issues. Invoice has been waiting 1008.43 hours, suggesting possible underlying problems.",True
+4508067413_00010|0,ESCALATE,Vendor has a high rework rate (27.59%) indicating potential issues with invoice accuracy.,True
+4508067557_00010|0,ESCALATE,"Vendor has a rework rate of 16.17%, indicating potential issues.",True
+4508067557_00040|0,APPROVE,"No price or quantity changes detected, and goods receipt is present.",True
+4508067680_00020|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor has a 10% rework rate but no prior issues in this case.",True
+4508067758_00030|0,ESCALATE,"The invoice has been waiting for 147.07 hours, and the vendor has a rework rate of 19.51%. Escalation is needed to ensure accuracy.",True
+4508067823_00010|0,ESCALATE,"Vendor has a high rework rate (16.17%) and the invoice has been waiting for 291.55 hours, indicating potential issues.",True
+4508067914_00010|0,ESCALATE,"Vendor has a rework rate of 18.41%, indicating potential issues.",True
+4508067922_00030|0,APPROVE,"No price or quantity changes detected, and goods receipt exists. Vendor history and absence of cancellations support release.",True
+4508067954_00130|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is high but not relevant here.",True
+4508067980_00010|0,ESCALATE,"The invoice has a quantity change before, indicating a potential discrepancy that requires verification.",True
+4508067987_00110|0,APPROVE,"No prior price, quantity, or cancellation changes, and the invoice has a goods receipt. The absence of changes suggests no discrepancies.",True
+4508067990_00100|0,APPROVE,"No discrepancies in price, quantity, or receipt noted (price_changes_before: 0, quantity_changes_before: 0, has_goods_receipt: true).",True
+4508067990_00130|0,ESCALATE,"Vendor has a high rework rate of 15.48%, indicating a higher risk of discrepancies.",True
+4508067994_00110|0,ESCALATE,"The invoice has been waiting for 675.25 hours since the previous activity, indicating a potential issue that may require review.",True
+4508067997_00030|0,ESCALATE,"Vendor has a high rework rate of 15.48%, indicating potential issues.",True
+4508067997_00110|0,APPROVE,"No price, quantity, or receipt issues detected (price_changes_before=0, quantity_changes_before=0, invoice_cancellations_before=0).",True
+4508068055_00110|0,APPROVE,"No issues detected in price, quantity, or receipt based on the data provided. Vendor's rework rate is 12.51%, but no prior issues in this case.",True
+4508068139_00060|0,ESCALATE,"The vendor has a high rework rate (0.1951), indicating potential issues with past invoices, suggesting the need for manual review.",True
+4508068186_00020|0,ESCALATE,"The vendor has a high rework rate (27.59%), and the invoice has been waiting for 1008.4 hours, indicating potential issues despite no visible problems in the current data.",True
+4508068329_00020|0,ESCALATE,Vendor has a high rework rate (0.2408) and the invoice is being reprocessed (invoice_receipts_before: 1).,True
+4508068329_00060|0,ESCALATE,"Vendor has a high rework rate (24.08%) and the invoice has been waiting for 169.78 hours, indicating potential issues.",True
+4508068330_00010|0,ESCALATE,"Vendor has a high rework rate (0.2408) and history of 922 cases, indicating potential issues despite no current discrepancies.",True
+4508068357_00080|0,ESCALATE,"Vendor has a high rework rate (19.51%) and the invoice has been waiting 147.07 hours, suggesting potential issues.",True
+4508068357_00140|0,APPROVE,"No price, quantity, or receipt issues detected in the data. Vendor's history shows no prior changes to the invoice.",True
+4508068364_00010|0,ESCALATE,"Vendor has a high rework rate (17.09%) and a previous quantity change (1), indicating potential issues.",True
+4508068673_00080|0,APPROVE,"No price or quantity changes, no cancellations, and goods receipt is present. Vendor rework rate is 12.51%, but no specific issues in this case.",True
+4508068737_00040|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate is 12.51%, but no prior issues detected in this case.",True
+4508068772_00020|0,ESCALATE,"The vendor has a high rework rate (18.41%) and the invoice has been waiting for 330 hours since the previous activity, indicating potential issues.",True
+4508068788_00310|0,APPROVE,"No price or quantity changes detected, and no prior cancellations. The invoice has a goods receipt, supporting its validity.",True
+4508068826_00020|0,ESCALATE,Vendor has a high rework rate (24.08%) and the process suggests escalating when in doubt to avoid potential discrepancies.,True
+4508068869_00110|0,APPROVE,No price or quantity changes detected. Goods receipt exists. Vendor history shows no pending issues.,True
+4508068903_00040|0,ESCALATE,"Vendor has a rework rate of 12.51%, indicating past issues that may require review. Additionally, the invoice has been waiting since the previous activity for over 1001.88 hours, suggesting potential underlying problems.",True
+4508068977_00010|0,APPROVE,"No evidence of price, quantity, or receipt issues in the data.",True
+4508069024_00050|0,ESCALATE,High vendor rework rate (12.51%) and long wait time (720.63 hours) suggest potential issues.,True
+4508069242_00040|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 4.51%, but no prior issues in this case.",True
+4508069285_00240|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 19.51%, but no recent issues on this invoice.",True
+4508069296_00070|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 12.51%, but no specific issues flagged for this invoice.",True
+4508069296_00100|0,ESCALATE,"The invoice has a significant waiting time of 836.35 hours since the previous activity, and the vendor has a rework rate of 0.1251, indicating potential issues that may require human review.",True
+4508069296_00120|0,ESCALATE,"Vendor has a high rework rate (12.51%) and the invoice has been waiting for 835.72 hours, indicating potential issues.",True
+4508069296_00290|0,APPROVE,"No price, quantity, or receipt issues indicated. Vendor has a high rework rate (0.1251), but current invoice shows no changes and has a goods receipt.",True
+4508069298_00020|0,APPROVE,"No evidence of price, quantity, or receipt issues; waiting time does not indicate a problem.",True
+4508069298_00100|0,APPROVE,"No issues detected: no price/quantity changes, no cancellations, and goods receipt exists. Vendor rework rate is 12.51%, but no specific issues flagged.",True
+4508069414_00230|0,ESCALATE,High vendor rework rate (19.51%) and quantity change (1),True
+4508069477_00100|0,ESCALATE,"The invoice has a 403.57-hour waiting time and belongs to a vendor with a 6.75% rework rate, indicating potential issues that require human review.",True
+4508069658_00020|0,ESCALATE,"Vendor has a rework rate of 14.29%, indicating potential issues.",True
+4508069765_00070|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a low rework rate (0.0522) and consistent history.",True
+4508069862_00090|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor rework rate is 12.51%, but current case has no discrepancies.",True
+4508069872_00010|0,ESCALATE,"Vendor has a 10.7% rework rate, indicating a history of issues requiring correction.",True
+4508069916_00010|0,APPROVE,"No discrepancies in price, quantity, or cancellations. Goods receipt is present.",True
+4508069916_00020|0,ESCALATE,"Vendor has a 4.42% rework rate, indicating potential issues. Waiting time since previous activity is 122.5 hours, suggesting a bottleneck. Escalation ensures thorough review.",True
+4508069916_00050|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a low rework rate and consistent history.",True
+4508070001_00090|0,ESCALATE,"Vendor has a 15.48% rework rate, indicating a higher risk of issues.",True
+4508070051_00010|0,APPROVE,"No price or quantity changes, and a goods receipt exists, supporting release without escalation.",True
+4508070304_00060|0,APPROVE,"No evidence of price, quantity, or receipt issues. Vendor rework rate (0.1951) may indicate past issues, but current invoice has no changes and has a goods receipt.",True
+4508070334_00040|0,ESCALATE,High vendor rework rate (12.51%) and significant wait time (720.88 hours) suggest potential issues.,True
+4508070484_00010|0,ESCALATE,"The wait time since the previous activity is 452.58 hours, indicating a potential issue that requires review.",True
+4508070492_00040|0,APPROVE,"No price, quantity, or receipt issues detected. Rework rate is 26.39%, but this invoice has no prior issues.",True
+4508070556_00190|0,ESCALATE,Vendor has a high rework rate (0.1678) indicating potential issues.,True
+4508070599_00010|0,ESCALATE,"Vendor has a high rework rate (19.08%), indicating potential issues with the invoice.",True
+4508070635_00030|0,APPROVE,"No price, quantity, or receipt issues detected. Vendor has a goods receipt and no prior changes.",True
+4508070636_00010|0,ESCALATE,High vendor rework rate (12.51%) suggests potential issues; long wait time (718.95h) indicates possible unresolved problems.,True
+4508070705_00110|0,ESCALATE,"Vendor has a high rework rate (19.51%) and the invoice has been waiting for 286.12 hours since the previous activity, indicating potential issues.",True
+4508070915_00020|0,ESCALATE,"Vendor has a high rework rate of 12.51%, and the invoice has been waiting for 717.98 hours, indicating potential issues.",True
+4508070915_00060|0,ESCALATE,"Vendor has a high rework rate (12.51%), and the invoice has been waiting for 717.87 hours.",True
+4508070915_00070|0,ESCALATE,"Vendor has a high rework rate (0.1251) and the case has been waiting for 717.82 hours since the previous activity, indicating potential issues.",True
+4508071028_00090|0,APPROVE,"No discrepancies in price, quantity, or receipt. Vendor rework rate is 9.02%, but no prior changes or cancellations.",True
+4508071313_00030|0,ESCALATE,"Vendor has a high rework rate (0.2132), suggesting potential issues with the invoice.",True
+4508071412_00220|0,ESCALATE,"The invoice has a quantity change before (quantity_changes_before: 1), indicating a potential issue that requires human review.",True
+4508071493_00040|0,ESCALATE,"Vendor has a high rework rate (22.22%) and a history of quantity changes, indicating potential issues that require manual review.",True
+4508071952_00050|2,ESCALATE,"The invoice has a price change before, indicating a potential issue that requires human review.",True
+4508072571_00120|0,ESCALATE,"Vendor has a rework rate of 19.43%, indicating past issues that could suggest potential problems with the invoice.",True
+4508072571_00130|0,APPROVE,"No evidence of price, quantity, or receipt issues; goods receipt exists.",True
+4508072787_00050|0,ESCALATE,"Vendor has a high rework rate (24.08%), indicating potential issues despite no price or quantity changes.",True
+4508074932_00010|1,ESCALATE,"The vendor's rework rate is 15.38%, indicating a higher likelihood of issues, and the invoice has been waiting for 32.03 hours, suggesting potential problems.",True
