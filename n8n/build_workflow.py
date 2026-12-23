@@ -35,7 +35,7 @@ const r = $json.body ?? $json;
 const d = route(r);
 const ROUTE_INDEX = {{ AUTO_APPROVE: 0, LLM_REVIEW: 1, HUMAN_REVIEW: 2 }};
 const llmBody = {{
-  model: {json.dumps(load_config()["llm"]["model"])},
+  model: {json.dumps(load_config()["llm"]["anthropic"]["model"])},
   max_tokens: 2048,
   fallbacks: 'default',
   output_config: {{ effort: 'low', format: {{ type: 'json_schema', schema: {json.dumps(LLM_SCHEMA)} }} }},

@@ -1,9 +1,4 @@
-"""Prompts for the four agent nodes."""
-
-SYSTEM = """You are a process-improvement analyst in an automotive R&D transformation team. \
-You work from process-mining evidence, not intuition. Every claim you make must cite a \
-number from the report you are given (activity counts, waiting times, rework shares). \
-If the report does not support a claim, say it is an assumption. Be concrete and brief."""
+"""Prompts for the four agent nodes. The shared system prompt is in src/llm.py."""
 
 SUMMARIZE = """Below is a process-mining report for a purchase-to-pay process \
 (BPI Challenge 2019 event log), plus baseline KPIs.

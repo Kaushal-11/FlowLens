@@ -1,7 +1,9 @@
 """Replay historical approval requests through the router and measure the effect.
 
   python -m src.mvp.replay                 # Python router, rules only (no LLM, no n8n)
-  python -m src.mvp.replay --llm           # Python router + Claude for the middle band
+  python -m src.mvp.replay --llm           # + live LLM (config.yaml backend) for the middle band
+  python -m src.mvp.replay --llm-dir outputs/llm_decisions --ensemble unanimous
+                                           # + offline decisions from the Kaggle notebook
   python -m src.mvp.replay --n8n           # send every request to the n8n webhook
 
 Baseline = every manual approval event in the sampled cases (all approval
@@ -17,6 +19,7 @@ import argparse
 import json
 import math
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -39,17 +42,53 @@ def _clean(r: dict) -> dict:
     return out
 
 
-def decide_python(req: pd.DataFrame, use_llm: bool) -> pd.DataFrame:
+def load_llm_decisions(llm_dir: Path, ensemble: str) -> dict[str, dict]:
+    """Offline LLM decisions (one CSV per model, from the Kaggle notebook), combined.
+
+    ensemble: a model slug (file stem), "unanimous" (approve only if every model
+    approves) or "majority". Missing or invalid answers count as ESCALATE.
+    """
+    files = sorted(Path(llm_dir).glob("*.csv"))
+    if not files:
+        raise FileNotFoundError(f"no decision CSVs in {llm_dir}")
+    per_model = {f.stem: pd.read_csv(f).set_index("request_id") for f in files}
+    if ensemble not in ("unanimous", "majority"):
+        if ensemble not in per_model:
+            raise ValueError(f"--ensemble must be unanimous, majority or one of {list(per_model)}")
+        per_model = {ensemble: per_model[ensemble]}
+    ids = set().union(*(d.index for d in per_model.values()))
+    out = {}
+    for rid in ids:
+        votes = [d.loc[rid, "decision"] == "APPROVE" and bool(d.loc[rid, "valid"])
+                 if rid in d.index else False for d in per_model.values()]
+        approve = all(votes) if ensemble == "unanimous" else (
+            sum(votes) > len(votes) / 2 if ensemble == "majority" else votes[0])
+        out[rid] = {"decision": "APPROVE" if approve else "ESCALATE",
+                    "reason": f"{ensemble}: {sum(votes)}/{len(votes)} models approve"}
+    return out
+
+
+def decide_python(req: pd.DataFrame, use_llm: bool = False,
+                  offline: dict[str, dict] | None = None) -> pd.DataFrame:
     t = router.thresholds()
+    recs = [_clean(r) for r in req.to_dict("records")]
+    routes = [router.route(r, t) for r in recs]
+    llm_out: dict[int, dict] = {}
+    middle = [i for i, d in enumerate(routes) if d["route"] == "LLM_REVIEW"]
+    if use_llm and middle:
+        print(f"LLM reviewing {len(middle)} middle-band requests...")
+        for i, v in zip(middle, router.llm_decide_batch([recs[i] for i in middle])):
+            llm_out[i] = v
+    elif offline is not None:
+        for i in middle:
+            llm_out[i] = offline.get(recs[i]["request_id"],
+                                     {"decision": "ESCALATE", "reason": "no offline decision"})
     rows = []
-    for r in req.to_dict("records"):
-        d = router.route(_clean(r), t)
-        final, llm_reason = ("AUTO_APPROVE" if d["route"] == "AUTO_APPROVE" else "HUMAN_REVIEW"), None
-        if d["route"] == "LLM_REVIEW" and use_llm:
-            v = router.llm_review(_clean(r))
-            final = "AUTO_APPROVE" if v["decision"] == "APPROVE" else "HUMAN_REVIEW"
-            llm_reason = v["reason"]
-        rows.append({**d, "final": final, "llm_reason": llm_reason})
+    for i, d in enumerate(routes):
+        v = llm_out.get(i)
+        approve = d["route"] == "AUTO_APPROVE" or (v is not None and v["decision"] == "APPROVE")
+        rows.append({**d, "final": "AUTO_APPROVE" if approve else "HUMAN_REVIEW",
+                     "llm_reason": v["reason"] if v else None})
     return pd.DataFrame(rows)
 
 
@@ -117,7 +156,8 @@ def summarize(res: pd.DataFrame, meta: dict, mode: str) -> dict:
     }
 
 
-def run(use_llm: bool = False, use_n8n: bool = False) -> dict:
+def run(use_llm: bool = False, use_n8n: bool = False, llm_dir: str | None = None,
+        ensemble: str = "unanimous") -> dict:
     cfg = load_config()["mvp"]
     t0 = time.time()
     req, meta = features.build(cfg["replay_sample_cases"])
@@ -126,6 +166,9 @@ def run(use_llm: bool = False, use_n8n: bool = False) -> dict:
 
     if use_n8n:
         mode, dec = "n8n", decide_n8n(req, cfg["n8n_webhook_url"])
+    elif llm_dir:
+        mode = f"python+offline LLM ({ensemble})"
+        dec = decide_python(req, offline=load_llm_decisions(Path(llm_dir), ensemble))
     else:
         mode = "python+llm" if use_llm else "python rules-only"
         dec = decide_python(req, use_llm)
@@ -141,9 +184,32 @@ def run(use_llm: bool = False, use_n8n: bool = False) -> dict:
     return summary
 
 
+def export_llm_requests(path: Path | None = None) -> Path:
+    """Write the middle-band requests (no outcome columns) for offline LLM review."""
+    cfg = load_config()["mvp"]
+    req, _ = features.build(cfg["replay_sample_cases"])
+    t = router.thresholds()
+    recs = [_clean(r) for r in req.to_dict("records")]
+    middle = [r for r in recs if router.route(r, t)["route"] == "LLM_REVIEW"]
+    path = path or out_dir() / "llm_requests.jsonl"
+    path.write_text("\n".join(json.dumps(r, default=str) for r in middle) + "\n",
+                    encoding="utf-8")
+    print(f"Wrote {len(middle)} middle-band requests to {path}")
+    return path
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--llm", action="store_true", help="Claude reviews the middle band")
+    ap.add_argument("--llm", action="store_true", help="live LLM (config.yaml backend) "
+                    "reviews the middle band")
+    ap.add_argument("--llm-dir", help="folder of offline decision CSVs (Kaggle notebook output)")
+    ap.add_argument("--ensemble", default="unanimous",
+                    help="with --llm-dir: unanimous | majority | <model-slug>")
     ap.add_argument("--n8n", action="store_true", help="route through the n8n webhook")
+    ap.add_argument("--export-llm-requests", action="store_true",
+                    help="write outputs/llm_requests.jsonl for the Kaggle notebook and exit")
     a = ap.parse_args()
-    run(a.llm, a.n8n)
+    if a.export_llm_requests:
+        export_llm_requests()
+    else:
+        run(a.llm, a.n8n, a.llm_dir, a.ensemble)

@@ -1,5 +1,5 @@
 {
-  "mode": "n8n",
+  "mode": "python rules-only",
   "sample_cases": 1000,
   "baseline_manual_approval_touchpoints": 1132,
   "payment_block_touchpoints": 805,

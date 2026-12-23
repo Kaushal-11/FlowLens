@@ -12,3 +12,6 @@ data/*.parquet
 # Large intermediate outputs (small JSON/CSV summaries are committed)
 outputs/*.parquet
 n8n/data/
+
+# Kaggle bundle is a build artifact (python kaggle/make_bundle.py)
+kaggle/*.zip

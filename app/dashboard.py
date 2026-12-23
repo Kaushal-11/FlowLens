@@ -58,15 +58,18 @@ def hbar(df: pd.DataFrame, x: str, y: str, fmt: str, hover: str, title: str) -> 
 
 kpis = load("kpis.json")
 report = load("mining_report.json")
-uc = load("use_cases.json")
+comparison = load("model_comparison.json")
+RUNS = {d.name: d for d in sorted((OUT / "agent_runs").glob("*"))
+        if d.is_dir() and not d.name.startswith("_") and (d / "use_cases.json").exists()}
 replay = load("replay_summary.json")
 
 st.title("FlowLens: AI use-case discovery on a real purchase-to-pay process")
 st.caption("BPI Challenge 2019 event log · process mining → bottlenecks → Claude-generated "
            "use cases → weighted portfolio → n8n MVP")
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["Overview", "Process map & bottlenecks", "Rework", "Use-case portfolio", "MVP: approval router"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    ["Overview", "Process map & bottlenecks", "Rework", "Use-case portfolio",
+     "Model comparison", "MVP: approval router"])
 
 # ------------------------------------------------------------------ overview
 with tab1:
@@ -142,7 +145,13 @@ with tab3:
 
 # --------------------------------------------------------------- use cases
 with tab4:
-    if need(uc, "python -m src.agent.graph   (needs Claude credentials)"):
+    uc = None
+    if RUNS:
+        run = st.selectbox("Model", list(RUNS), help="Each model ran the same agent on the same "
+                           "mining report. Compare them in the next tab.")
+        uc = load(f"agent_runs/{run}/use_cases.json")
+    if need(uc, "the Kaggle notebook (notebooks/02_llm_kaggle.ipynb), then "
+                "python kaggle/import_results.py flowlens_results.zip"):
         r = pd.DataFrame(uc["ranked"])
         st.caption(f"{uc['n_proposed']} use cases proposed and scored by {uc['model']}. "
                    f"Weights: " + ", ".join(f"{k} {v:.0%}" for k, v in uc["weights"].items()))
@@ -185,13 +194,61 @@ with tab4:
                 st.json(row["rationale"], expanded=False)
         with st.expander("Weight sensitivity: does the #1 change if a weight moves ±0.10?"):
             st.dataframe(pd.DataFrame(uc["weight_sensitivity"]), hide_index=True)
-        rec = load("recommendation.md")
+        rec = load(f"agent_runs/{run}/recommendation.md")
         if rec:
             st.subheader("Agent recommendation")
             st.markdown(rec)
 
-# --------------------------------------------------------------------- MVP
+# -------------------------------------------------------- model comparison
 with tab5:
+    if need(comparison, "python -m src.compare   (after importing the Kaggle results)"):
+        ag = comparison["agent"]
+        st.subheader("What each model proposed")
+        runs_df = pd.DataFrame(ag["runs"]).T
+        cols = [c for c in ["model", "status", "n_proposed", "top_use_case", "top_weighted_score",
+                            "seconds", "json_retries", "json_failures"] if c in runs_df]
+        st.dataframe(runs_df[cols], width="stretch")
+        st.caption("json_retries: answers that failed schema validation and were re-asked. "
+                   "seconds: total generation time on a Kaggle T4.")
+        if ag["theme_agreement"]:
+            st.markdown("**Theme agreement**: overlap (Jaccard) of the activities targeted by "
+                        "each model's top-3 use cases.")
+            st.dataframe(pd.DataFrame(ag["theme_agreement"]), hide_index=True)
+
+        j = ag.get("judges")
+        if j:
+            st.subheader("Models as judges")
+            st.caption(f"Every model scored all {j['pooled_use_cases']} pooled proposals. "
+                       "Spearman correlation of their weighted scores: 1 = same ranking, "
+                       "0 = unrelated.")
+            st.dataframe(pd.DataFrame(j["judge_rank_correlation"]), hide_index=True)
+            st.markdown("**Consensus top 5** (mean weighted score across judges)")
+            st.dataframe(pd.DataFrame(j["consensus_top5"]), hide_index=True, width="stretch")
+            if j["self_preference"]:
+                sp = pd.Series(j["self_preference"]).rename("own minus others").reset_index()
+                sp.columns = ["judge", "self-preference"]
+                st.markdown("**Self-preference**: how much higher a judge scores its own model's "
+                            "proposals than the other judges do (0 = no bias).")
+                st.dataframe(sp, hide_index=True)
+
+        rt = comparison.get("router")
+        if rt:
+            st.subheader("Invoice check: middle band")
+            st.caption(f"{rt['middle_band_requests']} borderline payment blocks. Historical rate "
+                       f"of a later invoice cancellation in this band: "
+                       f"{rt['middle_band_later_cancellation_rate']:.1%}. Rules alone remove "
+                       f"{rt['rules_only_reduction_share']:.1%} of approval touchpoints.")
+            m = pd.DataFrame(rt["models"]).T
+            m.index.name = "model"
+            st.dataframe(m, width="stretch")
+            st.dataframe(pd.DataFrame(rt["pairwise"]), hide_index=True)
+            st.markdown("**Ensembles**")
+            st.dataframe(pd.DataFrame(rt["ensembles"]).T, width="stretch")
+            st.caption("Cohen's kappa: agreement beyond chance (0 = chance, 1 = perfect). "
+                       "'unanimous' releases a block only if every model approves.")
+
+# --------------------------------------------------------------------- MVP
+with tab6:
     if need(replay, "python -m src.mvp.replay"):
         st.markdown("Payment blocks are released automatically when the risk is low, checked by "
                     "Claude in the middle band, and sent to an AP clerk otherwise. Replayed on "

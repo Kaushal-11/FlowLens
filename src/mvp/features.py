@@ -64,6 +64,9 @@ def build(sample_cases: int | None = None, seed: int = 42) -> tuple[pd.DataFrame
     sel = approval & df[CASE].isin(picked)
     ev = df[sel]
     req = pd.DataFrame({
+        # Stable id: same sample + same log => same ids, so offline LLM decisions join back.
+        "request_id": ev[CASE].astype(str) + "|"
+                      + ev.groupby(CASE, observed=True).cumcount().astype(str),
         "case_id": ev[CASE].astype(str),
         "activity": ev[ACT],
         "timestamp": ev[TS].astype(str),

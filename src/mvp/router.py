@@ -4,7 +4,7 @@ Same rules as the n8n Code node (n8n/router.js); tests/test_router_parity.py
 checks the two agree on every request. Routes:
 
   AUTO_APPROVE  low-risk payment block, released without a person
-  LLM_REVIEW    middle band, Claude checks it; approve or escalate
+  LLM_REVIEW    middle band, an LLM checks it; approve or escalate
   HUMAN_REVIEW  high risk, or outside the MVP's scope (other approval types)
 
 Fails closed: anything unexpected goes to HUMAN_REVIEW.
@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import json
 import math
+from typing import Literal
+
+from pydantic import BaseModel, field_validator
 
 from src.common import load_config
 
@@ -84,30 +87,42 @@ LLM_SCHEMA = {
     "additionalProperties": False,
 }
 
-_client = None
+
+class Decision(BaseModel):
+    decision: Literal["APPROVE", "ESCALATE"]
+    reason: str
+
+    @field_validator("decision", mode="before")
+    @classmethod
+    def _upper(cls, v):
+        return str(v).strip().upper()
 
 
-def llm_review(r: dict) -> dict:
-    """Ask Claude to approve or escalate. Any failure escalates (fails closed)."""
-    import anthropic
-
-    global _client
-    _client = _client or anthropic.Anthropic()
+def invoice_prompt(r: dict) -> str:
     payload = {k: v for k, v in r.items() if not k.startswith("_")}
+    return LLM_PROMPT.format(invoice=json.dumps(payload, default=str))
+
+
+def llm_decide_batch(requests: list[dict], llm=None, raise_errors: bool = False) -> list[dict]:
+    """LLM decision for each middle-band request. Fails closed: invalid -> ESCALATE.
+
+    raise_errors=True (batch runs) re-raises backend errors such as CUDA OOM, so a failed
+    run is reported as failed instead of looking like a model that escalated everything."""
+    from src.llm import get_llm
+
+    llm = llm or get_llm()
     try:
-        resp = _client.messages.create(
-            model=load_config()["llm"]["model"],
-            max_tokens=2048,
-            output_config={"effort": "low",
-                           "format": {"type": "json_schema", "schema": LLM_SCHEMA}},
-            messages=[{"role": "user",
-                       "content": LLM_PROMPT.format(invoice=json.dumps(payload, default=str))}],
-            extra_headers={"anthropic-beta": "server-side-fallback-2026-07-01"},
-            extra_body={"fallbacks": "default"},
-        )
-        if resp.stop_reason != "end_turn":
-            return {"decision": "ESCALATE", "reason": f"stop_reason={resp.stop_reason}"}
-        out = json.loads(next(b.text for b in resp.content if b.type == "text"))
-        return {"decision": out["decision"], "reason": out["reason"]}
-    except anthropic.APIError as e:
-        return {"decision": "ESCALATE", "reason": f"LLM error: {type(e).__name__}"}
+        out = llm.complete_batch([invoice_prompt(r) for r in requests], Decision,
+                                 max_new_tokens=300)
+    except Exception as e:  # backend down, OOM, HTTP error: everything goes to a human
+        if raise_errors:
+            raise
+        return [{"decision": "ESCALATE", "reason": f"LLM error: {type(e).__name__}",
+                 "valid": False} for _ in requests]
+    return [{"decision": d.decision, "reason": d.reason, "valid": True} if d else
+            {"decision": "ESCALATE", "reason": "invalid LLM answer", "valid": False}
+            for d in out]
+
+
+def llm_review(r: dict, llm=None) -> dict:
+    return llm_decide_batch([r], llm)[0]

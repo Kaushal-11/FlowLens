@@ -56,9 +56,38 @@ scoring:
     scalability: 0.15
 
 llm:
-  model: claude-opus-5-5
-  effort: high
-  max_tokens: 16000
+  # Which backend the agent and the invoice check use:
+  #   hf_local       a Hugging Face model loaded with transformers (Kaggle GPU, free)
+  #   openai_compat  any OpenAI-style API: Ollama, Groq free tier, Gemini, vLLM
+  #   anthropic      Claude (paid API)
+  provider: hf_local
+  max_new_tokens: 6000
+  json_retries: 2          # open models: re-ask with the validation error if JSON is invalid
+
+  hf_local:
+    model: Qwen/Qwen3-14B
+    load_in_4bit: true     # needs a CUDA GPU (bitsandbytes); set false on CPU
+    batch_size: 16         # invoice checks are generated in batches
+
+  openai_compat:
+    base_url: http://localhost:11434/v1        # Ollama; Groq: https://api.groq.com/openai/v1
+    model: qwen2.5:7b                          # Groq: llama-3.3-70b-versatile
+    api_key_env: OPENAI_COMPAT_API_KEY         # unset for Ollama; GROQ_API_KEY for Groq
+
+  anthropic:
+    model: claude-opus-5-5
+    effort: high
+
+  # Models compared in notebooks/02_llm_kaggle.ipynb: six families, each fits
+  # one free Kaggle T4 (16 GB) in 4-bit. "gated" = accept the licence on its
+  # Hugging Face page and add HF_TOKEN as a Kaggle secret.
+  compare_models:
+    - Qwen/Qwen3-14B                            # Alibaba    Apache-2.0  open
+    - google/gemma-3-12b-it                     # Google     Gemma terms gated
+    - microsoft/phi-4                           # Microsoft  MIT         open
+    - meta-llama/Llama-3.1-8B-Instruct          # Meta       Llama 3.1   gated
+    - mistralai/Mistral-Nemo-Instruct-2407      # Mistral    Apache-2.0  gated
+    - deepseek-ai/DeepSeek-R1-Distill-Qwen-14B  # DeepSeek   MIT         open (reasoning model)
 
 mvp:
   n8n_webhook_url: http://localhost:5679/webhook/approval-router
